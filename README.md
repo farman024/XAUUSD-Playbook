@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="icon.svg" width="120" height="120" alt="XAU Playbook — 3-bar bullion">
+</p>
+
 # XAU/USD Playbook
 
 > **Keep your mind still while XAU/USD moves.** Read it before you click anything.
