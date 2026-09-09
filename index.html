@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XAU/USD — Playbook</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<meta name="theme-color" content="#C9A84C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-dim: #7A6330;
+  --gold-glow: rgba(201,168,76,0.15);
+  --bg: #080808;
+  --bg2: #0F0F0F;
+  --bg3: #141414;
+  --bg4: #1A1A1A;
+  --border: rgba(201,168,76,0.2);
+  --border-dim: rgba(201,168,76,0.08);
+  --text: #E8E2D5;
+  --text-dim: #8A8070;
+  --text-muted: #4A4540;
+  --red: #C0392B;
+  --red-dim: rgba(192,57,43,0.15);
+  --green: #27AE60;
+  --green-dim: rgba(39,174,96,0.15);
+  --green-bright: #58D68D;
+  --amber: #E67E22;
+  --amber-dim: rgba(230,126,34,0.12);
+  --radius:8px;--shadow:0 1px 2px rgba(0,0,0,0.15);
+}
+html[data-theme="dark"]{
+  --bg:#080808;--bg2:#0F0F0F;--bg3:#141414;--bg4:#1A1A1A;
+  --border:rgba(201,168,76,0.2);--border-dim:rgba(201,168,76,0.08);
+  --text:#E8E2D5;--text-dim:#8A8070;--text-muted:#4A4540;
+}
+html[data-theme="light"]{
+  --bg:#f5f5f0;--bg2:#ffffff;--bg3:#f0ebe0;--bg4:#e8e0cc;
+  --border:rgba(201,168,76,0.25);--border-dim:rgba(201,168,76,0.12);
+  --text:#1a1a1a;--text-dim:#6b6b6b;--text-muted:#9a9a9a;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+.app-header, #cubeBanner, .btn, .tab-btn, .theme-toggle, .hist-btn{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Crect x='2' y='7' width='20' height='10' rx='1.5' fill='%23C9A84C' stroke='%23FDE68A' stroke-width='0.7'/%3E%3Crect x='4' y='8.5' width='16' height='1.5' fill='rgba(255,255,255,0.45)' rx='0.7'/%3E%3C/svg%3E") 12 12, pointer;}
+body{
+  margin:0;font-family:'DM Sans',system-ui,-apple-system,sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.5;
+  -webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:linear-gradient(rgba(201,168,76,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(201,168,76,0.025) 1px, transparent 1px);
+  background-size:40px 40px;pointer-events:none;z-index:0;
+}
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:0.35;
+}
+.orb{position:fixed;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0;animation:orbDrift 18s ease-in-out infinite alternate;opacity:0.14}
+@keyframes orbDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(28px,-18px) scale(1.07)}}
+.orb-1{width:520px;height:520px;background:#C9A84C;top:-180px;right:-120px}
+.orb-2{width:420px;height:420px;background:#00e5ff;bottom:-140px;left:-100px;animation-delay:-6s;opacity:0.09}
+.orb-3{width:340px;height:340px;background:#c084fc;top:42%;left:38%;animation-delay:-11s;opacity:0.07}
+.ticker{position:fixed;top:0;left:0;right:0;height:24px;z-index:90;background:var(--bg3);border-bottom:1px solid var(--border-dim);overflow:hidden;display:flex;align-items:center}
+.ticker-inner{display:flex;align-items:center;gap:24px;white-space:nowrap;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1.2px;color:var(--text-dim);animation:tickerScroll 36s linear infinite;padding:0 16px}
+.ticker-inner b{color:var(--gold)}
+@keyframes tickerScroll{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.card{transition:border-color 0.2s, box-shadow 0.2s, transform 0.2s}
+.card:hover{border-color:var(--border);box-shadow:0 0 20px rgba(201,168,76,0.08);transform:translateY(-1px)}
+.pblock-item{transition:background 0.15s, transform 0.15s}
+.pblock-item:hover{transform:translateX(2px)}
+.kpi-card{transition:border-color 0.2s, box-shadow 0.2s, transform 0.2s}
+.kpi-card:hover{border-color:var(--gold) !important;box-shadow:0 0 16px rgba(201,168,76,0.15);transform:translateY(-1px)}
+.edge-wrap{transition:border-color 0.2s, box-shadow 0.2s}
+.edge-wrap:hover{border-color:var(--border) !important;box-shadow:0 0 20px rgba(201,168,76,0.08)}
+.app{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:32px 36px 120px;}
+/* HEADER — dashboard style */
+.app-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:28px 0 24px;border-bottom:1px solid var(--border);
+  margin-bottom:24px;background:linear-gradient(180deg, rgba(201,168,76,0.05) 0%, transparent 100%);
+  gap:16px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:12px;}
+.brand-mark{width:32px;height:32px;background:var(--gold);border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--gold-glow);}
+.brand-mark svg{width:20px;height:20px;}
+.brand-text h1{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;margin:0;letter-spacing:-0.02em;color:var(--gold-light);}
+.brand-text .sub{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--gold);font-weight:600;margin-top:2px;}
+.header-clock{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px 18px;text-align:right;min-width:180px;transition:border-color 0.2s, box-shadow 0.2s;}
+.header-clock:hover{border-color:var(--gold);box-shadow:0 0 16px rgba(201,168,76,0.15);}
+.header-clock .time{font-family:'DM Mono',monospace;font-size:20px;color:var(--gold);letter-spacing:1px;}
+.header-clock .date-label{font-size:10px;color:var(--text-dim);letter-spacing:1.5px;text-transform:uppercase;margin-top:2px;}
+.theme-toggle{display:flex;align-items:center;gap:10px;padding:6px 12px;border-radius:20px;background:var(--bg3);border:1px solid var(--border);cursor:pointer;font-size:0.82rem;color:var(--text-dim);transition:all 0.2s;}
+.theme-toggle:hover{border-color:var(--gold);color:var(--gold);}
+.theme-toggle .track{width:36px;height:20px;background:var(--bg4);border-radius:10px;position:relative;border:1px solid var(--border-dim);}
+.theme-toggle .knob{position:absolute;top:2px;left:2px;width:16px;height:16px;background:var(--gold);border-radius:50%;transition:transform 0.25s ease;}
+html[data-theme="dark"] .theme-toggle .knob{transform:translateX(16px);}
+html[data-theme="light"] .theme-toggle .knob{transform:translateX(0);}
+/* TABS — dashboard gold */
+.tabs{display:flex;gap:4px;background:var(--bg3);border:1px solid var(--border-dim);border-radius:var(--radius);padding:4px;margin-bottom:24px;}
+.tab-btn{flex:1;padding:10px 16px;border-radius:var(--radius);border:none;background:transparent;color:var(--text-dim);font-size:0.88rem;font-weight:500;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif;}
+.tab-btn:hover:not(.active){background:var(--bg4);color:var(--text);}
+.tab-btn.active{background:var(--gold);color:#080808;box-shadow:0 1px 3px rgba(201,168,76,0.3);}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+/* CARDS — dashboard */
+.card{background:var(--bg3);border:1px solid var(--border-dim);border-radius:8px;padding:28px;position:relative;overflow:hidden;margin-bottom:24px;}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg, transparent, var(--gold-dim), transparent);}
+.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border-dim);}
+.card-head-title{display:flex;align-items:center;gap:10px;font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--gold);}
+.card-head-title .ic{width:20px;height:20px;color:var(--gold);}
+.card-sub{font-size:0.78rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;}
+.playbook-banner{text-align:center;padding:20px 0 24px;border-bottom:1px solid var(--border-dim);margin-bottom:24px;}
+.playbook-title{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;text-align:center;margin-bottom:8px;color:var(--text);}
+.playbook-title .gold{color:var(--gold);}
+.playbook-edition{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.15em;color:var(--gold);font-weight:600;margin-bottom:4px;}
+.playbook-read{font-size:0.82rem;color:var(--text-dim);font-style:italic;}
+/* PLAYBOOK SECTIONS — keep content, dashboard colors */
+.pblock{margin-bottom:24px;}
+.pblock-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.pblock-num{font-size:0.7rem;font-weight:700;letter-spacing:0.1em;padding:3px 8px;border-radius:4px;background:var(--gold-glow);color:var(--gold);border:1px solid var(--border);}
+.pblock-label{font-size:0.82rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--text);}
+.pblock-rule{display:flex;align-items:center;gap:10px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px dashed var(--border-dim);}
+.pblock-sub{list-style:none;padding:0;margin:8px 0;display:flex;flex-direction:column;gap:4px;}
+.pblock-item{display:flex;align-items:flex-start;gap:10px;padding:8px 8px;border-radius:4px;font-size:0.88rem;color:var(--text);transition:background 0.15s;}
+.pblock-item:hover{background:var(--bg4);}
+.pblock-item .bullet{width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:7px;}
+.pblock-item .arrow{color:var(--gold);font-weight:600;margin-right:2px;}
+.pblock-item.plain{padding-left:20px;font-size:0.88rem;color:var(--text);line-height:1.55;}
+.pblock-note{padding:14px 18px;margin-top:20px;background:var(--gold-glow);border-left:3px solid var(--gold);border-radius:4px;font-size:0.85rem;color:var(--text);font-style:italic;}
+/* CHECKBOXES */
+.check-group{margin-top:12px;}
+.check-row{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:4px;cursor:pointer;transition:background 0.15s;}
+.check-row:hover{background:var(--bg4);}
+.check-row input[type="checkbox"]{width:16px;height:16px;accent-color:var(--gold);flex-shrink:0;}
+.check-row input[type="checkbox"]:checked + .check-label{color:var(--text-dim);text-decoration:line-through;text-decoration-color:var(--gold);text-decoration-thickness:1.5px;}
+.check-label{font-size:0.88rem;color:var(--text);flex:1;transition:color 0.15s;}
+/* DATE/FORM */
+.date-row{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding:8px;background:var(--bg4);border-radius:var(--radius);}
+.date-input{flex:1;padding:8px 12px;border:1px solid var(--border-dim);border-radius:var(--radius);font-size:0.9rem;background:var(--bg3);color:var(--text);font-family:'DM Sans',sans-serif;}
+.date-input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-glow);}
+.date-input::-webkit-calendar-picker-indicator{filter:invert(0.7) sepia(1) saturate(3) hue-rotate(5deg);opacity:0.9;cursor:pointer;}
+html[data-theme="light"] .date-input::-webkit-calendar-picker-indicator{filter:invert(0.25) sepia(1) saturate(2) hue-rotate(5deg);}
+.form-section{margin-bottom:20px;}
+.section-label{display:flex;align-items:center;gap:8px;font-size:0.78rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:8px;}
+.notes-area{width:100%;min-height:80px;padding:10px 14px;border:1px solid var(--border-dim);border-radius:var(--radius);background:var(--bg3);color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.88rem;resize:vertical;}
+.notes-area:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-glow);}
+.btn{padding:9px 18px;border-radius:var(--radius);border:1px solid var(--gold);background:var(--gold);color:#080808;font-size:0.85rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;text-transform:uppercase;letter-spacing:0.04em;}
+.btn:hover:not(:disabled){background:var(--gold-light);box-shadow:0 2px 6px var(--gold-glow);}
+.btn:disabled{opacity:0.5;cursor:not-allowed;background:var(--bg4);border-color:var(--border-dim);color:var(--text-muted);}
+.btn-secondary{background:transparent;color:var(--gold);border:1px solid var(--gold);}
+.btn-secondary:hover:not(:disabled){background:var(--gold-glow);color:var(--gold);}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;}
+/* HISTORY */
+.hist-filter{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;}
+.hist-filter .btn{padding:6px 14px;font-size:0.78rem;text-transform:none;letter-spacing:0;background:transparent;color:var(--gold);border:1px solid var(--gold);}
+.hist-filter .btn.active{background:var(--gold);color:#080808;border-color:var(--gold);}
+.hist-filter .btn:hover{border-color:var(--gold-light);}
+.hist-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--radius);background:var(--bg4);border:1px solid var(--border-dim);margin-bottom:8px;transition:border-color 0.2s;}
+.hist-item:hover{border-color:var(--gold);}
+.hist-date{font-size:0.82rem;font-weight:600;min-width:80px;color:var(--text);font-family:'DM Mono',monospace;}
+.hist-score{font-size:0.78rem;color:var(--gold);font-weight:600;margin-right:auto;}
+.hist-notes{font-size:0.8rem;color:var(--text-dim);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.hist-actions{display:flex;gap:6px;}
+.hist-btn{padding:4px 10px;border-radius:var(--radius);border:1px solid var(--border-dim);background:transparent;color:var(--text-muted);font-size:0.75rem;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;}
+.hist-btn:hover{border-color:var(--gold);color:var(--gold);}
+.hist-empty{text-align:center;padding:40px;color:var(--text-muted);font-size:0.88rem;}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--bg3);border:1px solid var(--gold);color:var(--text);padding:10px 18px;border-radius:8px;font-size:0.85rem;opacity:0;pointer-events:none;transition:all 0.3s;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,0.3);}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.toast.success{border-color:var(--gold);color:var(--gold);}
+.toast.error{border-color:var(--red);color:var(--red);}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.75);display:none;align-items:center;justify-content:center;z-index:9998;padding:20px;}
+.modal-overlay.show{display:flex;}
+.modal{background:var(--bg3);border:1px solid var(--border);border-radius:12px;max-width:520px;width:100%;padding:24px;position:relative;max-height:85vh;overflow-y:auto;}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border-dim);}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--gold);}
+.modal-close{background:none;border:1px solid var(--border-dim);border-radius:6px;color:var(--text-muted);width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.modal-close:hover{border-color:var(--gold);color:var(--gold);}
+.view-check{margin:8px 0 14px;}
+.view-row{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:0.88rem;}
+.view-row .check{width:16px;height:16px;border:1px solid var(--border-dim);border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.view-row .check.on{background:var(--gold);border-color:var(--gold);color:#080808;}
+.view-notes{margin-top:14px;padding:12px 14px;background:var(--bg4);border:1px solid var(--border-dim);border-radius:6px;font-size:0.88rem;color:var(--text);white-space:pre-wrap;}
+@media(max-width:768px){
+  .app{max-width:100%;padding:16px 12px 100px;}
+  .app-header{flex-wrap:wrap;gap:12px;padding:20px 0 16px;}
+  .brand-text h1{font-size:1.2rem;}
+  .card{padding:16px;}
+  .card-head{flex-direction:column;align-items:flex-start;gap:6px;}
+  .hist-item{flex-wrap:wrap;}
+  .btn-row{flex-direction:column;}
+  .btn{width:100%;}
+  .header-clock{min-width:auto;flex:1;}
+}
+</style>
+</head>
+<body>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+<div class="ticker"><div class="ticker-inner" id="tickerInner"></div></div>
+<div class="app" style="padding-top:56px">
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-mark" style="background:transparent;border:none;box-shadow:none;width:58px;height:34px;border-radius:6px;overflow:visible">
+        <svg viewBox="0 0 120 64" fill="none" style="width:58px;height:34px;filter:drop-shadow(0 0 6px rgba(212,175,55,0.35))">
+          <defs>
+            <linearGradient id="gBar" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FDE68A"/><stop offset="50%" stop-color="#C9A84C"/><stop offset="100%" stop-color="#8A6D1B"/>
+            </linearGradient>
+          </defs>
+          <rect x="34" y="4" width="52" height="24" rx="3.5" fill="url(#gBar)" stroke="rgba(255,255,255,0.15)" stroke-width="0.7"/>
+          <rect x="2" y="32" width="52" height="24" rx="3.5" fill="url(#gBar)" stroke="rgba(255,255,255,0.15)" stroke-width="0.7"/>
+          <rect x="66" y="32" width="52" height="24" rx="3.5" fill="url(#gBar)" stroke="rgba(255,255,255,0.15)" stroke-width="0.7"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>XAU/USD PLAYBOOK</h1>
+        <div class="sub">(XAUUSD Rewards Patience)</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+      <div class="header-clock">
+        <div class="time" id="liveClock">--:--:--</div>
+        <div class="date-label" id="liveDate">--</div>
+      </div>
+      <button class="theme-toggle" onclick="openSettings()" title="Settings" style="width:38px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      </button>
+      <div class="theme-toggle" id="themeToggle" role="button" tabindex="0" aria-label="Toggle theme">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span>
+        <div class="track"><div class="knob"></div></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TABS -->
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="playbook" role="tab" aria-selected="true">Playbook</button>
+    <button class="tab-btn" data-tab="record" role="tab" aria-selected="false">Daily Record</button>
+    <button class="tab-btn" data-tab="history" role="tab" aria-selected="false">History</button>
+  </nav>
+
+  <!-- PLAYBOOK CARD -->
+  <section class="card tab-panel active" id="playbookCard">
+    <div class="card-head">
+      <div class="card-head-title">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none"><rect x="8" y="4" width="8" height="5" rx="1.2" fill="#C9A84C" stroke="#FDE68A" stroke-width="0.5"/><rect x="4" y="11" width="8" height="5" rx="1.2" fill="#C9A84C" stroke="#FDE68A" stroke-width="0.5"/><rect x="12" y="11" width="8" height="5" rx="1.2" fill="#C9A84C" stroke="#FDE68A" stroke-width="0.5"/></svg></span>
+        <span>Playbook</span>
+      </div>
+      <span class="card-sub">Read before every session</span>
+    </div>
+
+    <div id="cubeBanner" style="position:relative;height:220px;border-radius:8px;overflow:hidden;margin-bottom:24px;border:1px solid var(--border-dim);background:var(--bg);">
+      <div id="cubeWrap" style="position:absolute;inset:0;"></div>
+    </div>
+
+    <div id="playbookContainer"></div>
+  </section>
+
+  <!-- DAILY RECORD CARD -->
+  <section class="card tab-panel" id="recordCard">
+    <div class="card-head">
+      <div class="card-head-title">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+        <span>Daily Record</span>
+      </div>
+      <span class="card-sub">Log your session</span>
+    </div>
+
+    <div class="date-row">
+      <label for="recDate" style="font-size:0.82rem;color:var(--text-muted);white-space:nowrap;">Date:</label>
+      <input type="date" id="recDate" class="date-input">
+    </div>
+
+    <div class="form-section">
+      <div class="section-label">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></span>
+        Before Entry
+      </div>
+      <div class="check-group" id="beforeGroup"></div>
+    </div>
+
+    <div class="form-section">
+      <div class="section-label">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2l9 5-9 5-9-5z"/><path d="M21 12v6M3 12v6M12 22v-4"/></svg></span>
+        After Entry
+      </div>
+      <div class="check-group" id="afterGroup"></div>
+    </div>
+
+    <div class="form-section">
+      <div class="section-label">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></span>
+        Notes
+      </div>
+      <textarea class="notes-area" id="recNotes" placeholder="What went well, what to improve, emotions, observations..."></textarea>
+    </div>
+
+    <div class="form-section">
+      <div class="section-label">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></span>
+        P&amp;L ($)
+      </div>
+      <input type="number" id="recPnl" step="0.01" placeholder="+30 or -12" style="width:100%;padding:8px 12px;border:1px solid var(--border-dim);border-radius:6px;background:var(--bg4);color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.88rem">
+    </div>
+
+    <div class="form-section">
+      <div class="section-label">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></span>
+        Screenshot
+      </div>
+      <input type="file" id="recImage" accept="image/*" style="display:none">
+      <img id="recImagePreview" style="display:none;max-width:100%;max-height:220px;margin-top:10px;border-radius:6px;border:1px solid var(--border-dim);object-fit:contain">
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button type="button" class="btn btn-secondary" onclick="document.getElementById('recImage').click()" style="padding:6px 12px;font-size:0.78rem">Choose Image</button>
+        <button type="button" class="btn btn-secondary" onclick="clearImage()" style="padding:6px 12px;font-size:0.78rem">Clear</button>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn" id="saveRecord">Save Record</button>
+      <button class="btn btn-secondary" id="resetRecord">Reset</button>
+    </div>
+  </section>
+
+  <!-- HISTORY CARD -->
+  <section class="card tab-panel" id="historyCard">
+    <div class="card-head">
+      <div class="card-head-title">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+        <span>History</span>
+      </div>
+      <span class="card-sub">Past sessions</span>
+    </div>
+
+    <div id="statsBar" class="edge-wrap" style="display:none;margin-bottom:14px;padding:12px 14px;background:var(--bg4);border:1px solid var(--border-dim);border-radius:8px;">
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between">
+        <div style="font-size:0.82rem;color:var(--text-muted)">Avg: <b id="statsAvg" style="color:var(--gold)"></b> • <span id="statsCount"></span></div>
+        <div style="font-size:0.75rem;color:var(--text-muted)">30-day compliance</div>
+      </div>
+      <div style="margin-top:8px;height:32px"><svg id="sparkline" width="100%" height="32" style="display:block"></svg></div>
+    </div>
+
+    <div id="edgeChartWrap" class="edge-wrap" style="display:none;margin-bottom:14px;padding:14px;background:var(--bg4);border:1px solid var(--border-dim);border-radius:8px;">
+      <div style="font-size:0.78rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px">Edge — Compliance vs P&L (30 days)</div>
+      <div style="height:120px;position:relative"><canvas id="edgeChart" height="120" style="width:100%;height:120px;display:block"></canvas></div>
+      <div style="font-size:0.7rem;color:var(--text-muted);margin-top:6px;display:flex;gap:12px"><span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:2px;background:var(--gold);display:inline-block"></span> Compliance %</span><span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:2px;background:var(--green);display:inline-block"></span> P&L $</span></div>
+    </div>
+
+    <div class="hist-filter" style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;align-items:center">
+      <input type="text" id="histSearch" placeholder="Search notes or date…" oninput="renderHistory(currentFilter)" style="flex:1;min-width:140px;padding:6px 10px;border:1px solid var(--border-dim);border-radius:6px;background:var(--bg4);color:var(--text);font-size:0.82rem;font-family:'DM Sans',sans-serif">
+      <button class="btn" data-filter="7">Last 7 days</button>
+      <button class="btn" data-filter="30">Last 30 days</button>
+      <button class="btn active" data-filter="all">All time</button>
+    </div>
+
+    <div id="histList"></div>
+    <div class="hist-empty" id="histEmpty" style="display:none;">No records yet. Start logging your sessions.</div>
+  </section>
+
+  <!-- DATA moved to Settings modal -->
+  <input type="file" id="importJson" accept=".json" style="display:none">
+  <input type="file" id="importCsv" accept=".csv" style="display:none">
+</div>
+<!-- SETTINGS MODAL -->
+<div class="modal-overlay" id="settingsModal" onclick="if(event.target===this) closeSettings()">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title">Settings</div>
+      <button class="modal-close" onclick="closeSettings()">✕</button>
+    </div>
+    <div class="settings-label" style="font-size:0.78rem;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:8px;display:flex;align-items:center;gap:6px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg> DATA — IMPORT / EXPORT</div>
+    <div class="settings-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <button class="settings-btn" onclick="exportJSON();closeSettings()" style="background:transparent;border:1px solid var(--border);color:var(--text-dim);padding:10px 8px;font-size:0.78rem;font-weight:600;letter-spacing:0.05em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all 0.2s"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> JSON</button>
+      <button class="settings-btn" onclick="document.getElementById('importData').click();closeSettings()" style="background:transparent;border:1px solid var(--border);color:var(--text-dim);padding:10px 8px;font-size:0.78rem;font-weight:600;letter-spacing:0.05em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all 0.2s"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> IMPORT</button>
+      <button class="settings-btn" onclick="exportCSV();closeSettings()" style="background:transparent;border:1px solid var(--green);color:var(--green);padding:10px 8px;font-size:0.78rem;font-weight:600;letter-spacing:0.05em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all 0.2s;box-shadow:0 0 0 1px rgba(39,174,96,0.15)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> CSV</button>
+      <button class="settings-btn" onclick="exportPDF();closeSettings()" style="background:transparent;border:1px solid var(--border);color:var(--text-dim);padding:10px 8px;font-size:0.78rem;font-weight:600;letter-spacing:0.05em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all 0.2s"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8"/></svg> PDF</button>
+    </div>
+    <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border-dim)">
+      <div class="settings-label" style="font-size:0.78rem;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:8px">PLAYBOOK CMS — 01-05 (no code)</div>
+      <div id="cmsEditor" style="display:flex;flex-direction:column;gap:10px;max-height:280px;overflow-y:auto"></div>
+      <button class="btn" onclick="saveCMS()" style="margin-top:10px;width:100%">Save Playbook</button>
+    </div>
+  </div>
+</div>
+<input type="file" id="importData" accept=".json,.csv" style="display:none">
+
+<div class="view-modal-overlay modal-overlay" id="viewModal" onclick="if(event.target===this) closeView()">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="viewTitle">Session Details</div>
+      <button class="modal-close" onclick="closeView()">✕</button>
+    </div>
+    <div id="viewBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  'use strict';
+  function showToast(msg, type){
+    var el=document.getElementById('toast');
+    if(!el) return;
+    el.textContent=msg;
+    el.className='toast show ' + (type||'success');
+    clearTimeout(el._t);
+    el._t=setTimeout(function(){ el.classList.remove('show'); }, 2200);
+  }
+  var _ac=null;
+  function playTick(){
+    try{
+      if(!_ac) _ac=new (window.AudioContext||window.webkitAudioContext)();
+      if(_ac.state==='suspended') _ac.resume();
+      var o=_ac.createOscillator(), g=_ac.createGain();
+      o.type='sine'; o.frequency.value=1200;
+      g.gain.value=0.08; g.gain.exponentialRampToValueAtTime(0.001, _ac.currentTime+0.12);
+      o.connect(g); g.connect(_ac.destination); o.start(); o.stop(_ac.currentTime+0.12);
+      var o2=_ac.createOscillator(), g2=_ac.createGain();
+      o2.type='sine'; o2.frequency.value=1800;
+      g2.gain.value=0.05; g2.gain.exponentialRampToValueAtTime(0.001, _ac.currentTime+0.18);
+      o2.connect(g2); g2.connect(_ac.destination); o2.start(_ac.currentTime+0.08); o2.stop(_ac.currentTime+0.18);
+    }catch(e){}
+  }
+  function playErrorBuzz(){
+    try{
+      if(!_ac) _ac=new (window.AudioContext||window.webkitAudioContext)();
+      if(_ac.state==='suspended') _ac.resume();
+      var o=_ac.createOscillator(), g=_ac.createGain();
+      o.type='sawtooth'; o.frequency.value=180;
+      g.gain.value=0.12; g.gain.exponentialRampToValueAtTime(0.001, _ac.currentTime+0.3);
+      o.connect(g); g.connect(_ac.destination); o.start(); o.stop(_ac.currentTime+0.3);
+      var o2=_ac.createOscillator(), g2=_ac.createGain();
+      o2.type='sawtooth'; o2.frequency.value=120;
+      g2.gain.value=0.08; g2.gain.exponentialRampToValueAtTime(0.001, _ac.currentTime+0.4);
+      o2.connect(g2); g2.connect(_ac.destination); o2.start(_ac.currentTime+0.05); o2.stop(_ac.currentTime+0.4);
+    }catch(e){}
+  }
+  // ── Live Clock (dashboard style) ──
+  function updateClock(){
+    var now=new Date();
+    var h=String(now.getHours()).padStart(2,'0');
+    var m=String(now.getMinutes()).padStart(2,'0');
+    var s=String(now.getSeconds()).padStart(2,'0');
+    var el=document.getElementById('liveClock'); if(el) el.textContent=h+':'+m+':'+s;
+    var days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    var months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var dEl=document.getElementById('liveDate'); if(dEl) dEl.textContent=days[now.getDay()]+' · '+now.getDate()+' '+months[now.getMonth()]+' '+now.getFullYear();
+  }
+  setInterval(updateClock,1000); updateClock();
+  // ── Theme Toggle ──
+  var themeToggle = document.getElementById('themeToggle');
+  var savedTheme = localStorage.getItem('xau_playbook_theme');
+  if(savedTheme){
+    document.documentElement.setAttribute('data-theme', savedTheme);
+  } else if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+  themeToggle.addEventListener('click', function(){
+    var current = document.documentElement.getAttribute('data-theme');
+    var next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('xau_playbook_theme', next);
+  });
+  window.openSettings = function(){ document.getElementById('settingsModal').classList.add('show'); };
+  window.closeSettings = function(){ document.getElementById('settingsModal').classList.remove('show'); };
+
+  // ── Tab Switching ──
+  var tabButtons = document.querySelectorAll('.tab-btn');
+  var tabPanels = {
+    playbook: document.getElementById('playbookCard'),
+    record: document.getElementById('recordCard'),
+    history: document.getElementById('historyCard')
+  };
+
+  function switchTab(tabId){
+    Object.keys(tabPanels).forEach(function(key){
+      tabPanels[key].classList.toggle('active', key === tabId);
+    });
+    tabButtons.forEach(function(btn){
+      var isActive = btn.getAttribute('data-tab') === tabId;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
+    localStorage.setItem('xau_playbook_last_tab', tabId);
+  }
+
+  tabButtons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      switchTab(btn.getAttribute('data-tab'));
+    });
+  });
+
+  var lastTab = localStorage.getItem('xau_playbook_last_tab');
+  if(lastTab && tabPanels[lastTab]){
+    switchTab(lastTab);
+  }
+
+  // ── Daily Record ──
+  var recDate = document.getElementById('recDate');
+  var beforeGroup = document.getElementById('beforeGroup');
+  var afterGroup = document.getElementById('afterGroup');
+  var recNotes = document.getElementById('recNotes');
+  var recPnl = document.getElementById('recPnl');
+  var recImage = document.getElementById('recImage');
+  var recImagePreview = document.getElementById('recImagePreview');
+  var recImageData = null;
+  var saveBtn = document.getElementById('saveRecord');
+  var resetBtn = document.getElementById('resetRecord');
+  var editingId = null;
+  if(recImage){
+    recImage.addEventListener('change', function(e){
+      var f=e.target.files[0]; if(!f) return;
+      if(f.size>2*1024*1024){ showToast('Image too large — max 2MB','error'); return; }
+      var r=new FileReader(); r.onload=function(ev){ recImageData=ev.target.result; recImagePreview.src=recImageData; recImagePreview.style.display='block'; }; r.readAsDataURL(f);
+    });
+  }
+  window.clearImage = function(){ recImageData=null; if(recImage) recImage.value=''; if(recImagePreview){ recImagePreview.src=''; recImagePreview.style.display='none'; } };
+
+  // Set default date to today
+  var today = new Date();
+  var todayStr = today.getFullYear() + '-' +
+    String(today.getMonth() + 1).padStart(2, '0') + '-' +
+    String(today.getDate()).padStart(2, '0');
+  recDate.value = todayStr;
+
+  // Playbook CMS — 01-05 editable
+  var DEFAULT_PLAYBOOK = {
+    "01": {title:"Core Mindset", items:["I am here to EXECUTE, not predict.","XAU/USD is possessive, addictive, dangerous.","She rewards PATIENCE. She punishes HOPE.","My edge = rules + discipline."]},
+    "02": {title:"Profit Rules (Non-Negotiable)", items:["20–30 pips|If price gives 20–30 pips and reverses:|→ I EXIT with profit on screen.|→ I do NOT turn green into red.","1:1 — partial + BE|At 1:1 → close 0.07 lots, move SL to BE → trade is free.","1:2 — only if it travels|Aim for 1:2; if price stalls → EXIT with whatever profit is on screen. No hope, no moving targets."]},
+    "03": {title:"Execution Checklist", before:["Level/zone defined","Stop-loss defined (30 pips)","Risk fixed — 0.03 lot / -$12 max","1:1 and 1:2 levels marked"], after:["Stop never moved away","At 1:1 → partial + BE done","At 20–30 pips + reversal → exited","At 1:2 → take profit if reached","If 1:2 not reached → exited with profit"]},
+    "04": {title:"Behavior Rules", items:["No revenge trades.","No \"just one more trade\" after daily limit.","No adding to losers.","No removing stop-loss.","Break a rule → stop trading for the day."]},
+    "05": {title:"Reminders", items:["Green is a side effect of discipline.","XAU/USD owes me nothing.","She respects only patience and rules.","My edge = discipline + execution."]}
+  };
+  function loadPlaybook(){ try{ var d=JSON.parse(localStorage.getItem('xau_playbook_content')||'null'); return d&&typeof d==='object'? d : JSON.parse(JSON.stringify(DEFAULT_PLAYBOOK)); }catch{ return JSON.parse(JSON.stringify(DEFAULT_PLAYBOOK)); } }
+  function savePlaybook(data){ try{ localStorage.setItem('xau_playbook_content', JSON.stringify(data)); }catch{} }
+  var playbookData = loadPlaybook();
+  function renderPlaybook(){
+    var c=document.getElementById('playbookContainer'); if(!c) return;
+    // hero KPIs from records
+    var recsAll=(function(){ try{ return JSON.parse(localStorage.getItem('xau_playbook_records')||'[]'); }catch{return [];} })();
+    var totalItemsH=playbookData["03"].before.length+playbookData["03"].after.length;
+    var avgH=0, bestStreak=0, curStreak=0, lastPnl=null;
+    if(recsAll.length){
+      var sum=0; recsAll.forEach(function(r){ var cc=0; Object.keys(r.checklist).forEach(function(k){ if(r.checklist[k]) cc++; }); sum+=cc/totalItemsH; });
+      avgH=Math.round((sum/recsAll.length)*100);
+      // last P&L = most recent date with pnl
+      var sortedByDate=recsAll.slice().sort(function(a,b){ return b.date.localeCompare(a.date); });
+      for(var i=0;i<sortedByDate.length;i++){ if(sortedByDate[i].pnl!=null){ lastPnl=sortedByDate[i].pnl; break; } }
+      // best streak: max consecutive days with record
+      var dates=recsAll.map(function(r){return r.date}).sort();
+      var best=0, cur=0, prev=null;
+      dates.forEach(function(d){
+        if(!prev){ cur=1; }
+        else {
+          var diff=(new Date(d)-new Date(prev))/86400000;
+          if(diff===1) cur++; else if(diff>1) cur=1;
+        }
+        if(cur>best) best=cur;
+        prev=d;
+      });
+      bestStreak=best;
+      // current streak: from today backwards
+      var todayKey=new Date().toISOString().slice(0,10);
+      var set=new Set(dates);
+      var cur2=0, chk=new Date(todayKey);
+      for(var i=0;i<30;i++){
+        var k=chk.getFullYear()+'-'+String(chk.getMonth()+1).padStart(2,'0')+'-'+String(chk.getDate()).padStart(2,'0');
+        if(set.has(k)) cur2++; else if(i>0) break;
+        chk.setDate(chk.getDate()-1);
+      }
+      curStreak=cur2;
+    }
+    var html='<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px">';
+    html+='<div class="kpi-card" style="background:var(--bg4);border:1px solid var(--border-dim);border-radius:8px;padding:12px;text-align:center"><div style="font-size:0.7rem;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase">Avg Compliance</div><div style="font-family:\'DM Mono\',monospace;font-size:18px;color:var(--gold);margin-top:4px">'+avgH+'%</div></div>';
+    html+='<div class="kpi-card" style="background:var(--bg4);border:1px solid var(--border-dim);border-radius:8px;padding:12px;text-align:center"><div style="font-size:0.7rem;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase">Records</div><div style="font-family:\'DM Mono\',monospace;font-size:18px;color:var(--gold);margin-top:4px">'+recsAll.length+'</div></div>';
+    html+='<div class="kpi-card" style="background:var(--bg4);border:1px solid var(--border-dim);border-radius:8px;padding:12px;text-align:center"><div style="font-size:0.7rem;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase">Best Streak</div><div style="font-family:\'DM Mono\',monospace;font-size:18px;color:var(--gold);margin-top:4px">'+bestStreak+'d</div><div style="font-size:0.7rem;color:var(--text-muted)">cur '+curStreak+'d</div></div>';
+    html+='<div class="kpi-card" style="background:var(--bg4);border:1px solid var(--border-dim);border-radius:8px;padding:12px;text-align:center"><div style="font-size:0.7rem;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase">Last P&L</div><div style="font-family:\'DM Mono\',monospace;font-size:18px;color:'+(lastPnl==null?'var(--text-dim)':(lastPnl>=0?'var(--green)':'var(--red)'))+';margin-top:4px">'+(lastPnl==null?'—':(lastPnl>=0?'+':'')+Number(lastPnl).toFixed(2))+'</div></div>';
+    html+='</div>';
+    // edge chart in playbook
+    html+='<div id="playbookEdgeWrap" class="edge-wrap" style="margin-bottom:18px;padding:14px;background:var(--bg4);border:1px solid var(--border-dim);border-radius:8px;display:none"><div style="font-size:0.78rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px">Edge — Compliance vs P&L (30 days)</div><div style="height:120px;position:relative"><canvas id="playbookEdgeChart" height="120" style="width:100%;height:120px;display:block"></canvas></div><div style="font-size:0.7rem;color:var(--text-muted);margin-top:6px;display:flex;gap:12px"><span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:2px;background:var(--gold);display:inline-block"></span> Compliance %</span><span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:2px;background:var(--green);display:inline-block"></span> P&L $</span></div></div>';
+    // 01
+    html+='<div class="pblock"><div class="pblock-head"><span class="pblock-num">01</span><span class="pblock-label">'+escapeHtml(playbookData["01"].title)+'</span></div><div class="pblock-sub">';
+    playbookData["01"].items.forEach(function(txt){ html+='<div class="pblock-item"><span class="bullet"></span><span class="content">'+escapeHtml(txt)+'</span></div>'; });
+    html+='</div></div>';
+    // 02
+    html+='<div class="pblock"><div class="pblock-rule"><span class="pblock-num">02</span><span class="pblock-label">'+escapeHtml(playbookData["02"].title)+'</span></div><div class="pblock-sub">';
+    playbookData["02"].items.forEach(function(txt){
+      var parts=txt.split('|');
+      html+='<div class="pblock-item"><span class="bullet"></span><span class="content">';
+      if(parts.length===1){ html+=escapeHtml(parts[0]); }
+      else { html+='<strong>'+escapeHtml(parts[0])+'</strong><br>'; for(var i=1;i<parts.length;i++) html+=escapeHtml(parts[i])+(i<parts.length-1?'<br>':''); }
+      html+='</span></div>';
+    });
+    html+='</div></div>';
+    // 03
+    html+='<div class="pblock"><div class="pblock-head"><span class="pblock-num">03</span><span class="pblock-label">'+escapeHtml(playbookData["03"].title)+'</span></div><div class="pblock-sub">';
+    html+='<div class="pblock-item subhead"><span class="arrow">▸</span> <strong>Before entry:</strong></div>';
+    playbookData["03"].before.forEach(function(txt){ html+='<div class="pblock-item"><span class="bullet"></span><span class="content">'+escapeHtml(txt)+'</span></div>'; });
+    html+='<div class="pblock-item subhead" style="margin-top:8px;"><span class="arrow">▸</span> <strong>After entry:</strong></div>';
+    playbookData["03"].after.forEach(function(txt){ html+='<div class="pblock-item"><span class="bullet"></span><span class="content">'+escapeHtml(txt)+'</span></div>'; });
+    html+='</div></div>';
+    // 04
+    html+='<div class="pblock"><div class="pblock-head"><span class="pblock-num">04</span><span class="pblock-label">'+escapeHtml(playbookData["04"].title)+'</span></div><div class="pblock-sub">';
+    playbookData["04"].items.forEach(function(txt){ html+='<div class="pblock-item"><span class="bullet"></span><span class="content">'+escapeHtml(txt)+'</span></div>'; });
+    html+='</div></div>';
+    // 05
+    html+='<div class="pblock"><div class="pblock-head"><span class="pblock-num">05</span><span class="pblock-label">'+escapeHtml(playbookData["05"].title)+'</span></div><div class="pblock-sub">';
+    playbookData["05"].items.forEach(function(txt){ html+='<div class="pblock-item"><span class="bullet"></span><span class="content">'+escapeHtml(txt)+'</span></div>'; });
+    html+='</div></div>';
+    html+='<div class="pblock-note">Keep this next to your screen. Read it before you click anything.</div>';
+    c.innerHTML=html;
+    // draw playbook edge chart
+    (function(){
+      var wrap=document.getElementById('playbookEdgeWrap');
+      var canvas=document.getElementById('playbookEdgeChart');
+      if(!wrap||!canvas) return;
+      var recsAll=(function(){ try{ return JSON.parse(localStorage.getItem('xau_playbook_records')||'[]'); }catch{return [];} })();
+      var hasPnl=recsAll.some(function(r){ return r.pnl!=null; });
+      if(!hasPnl){ wrap.style.display='none'; return; }
+      wrap.style.display='block';
+      var ctx=canvas.getContext('2d');
+      var W=canvas.width= canvas.clientWidth||300; var H=120; canvas.height=H;
+      var totalItemsH=playbookData["03"].before.length+playbookData["03"].after.length;
+      var days=30, comp=[], pnls=[], labels=[];
+      for(var i=days-1;i>=0;i--){
+        var d=new Date(); d.setDate(d.getDate()-i);
+        var key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+        var rec=recsAll.find(function(r){return r.date===key});
+        if(rec){ var cc=0; Object.keys(rec.checklist).forEach(function(k){ if(rec.checklist[k]) cc++; }); comp.push(Math.round(cc/totalItemsH*100)); pnls.push(rec.pnl!=null?Number(rec.pnl):null); } else { comp.push(null); pnls.push(null); }
+        labels.push(key.slice(5));
+      }
+      var pnlVals=pnls.filter(function(v){return v!==null});
+      var pnlMin=Math.min.apply(null, pnlVals), pnlMax=Math.max.apply(null, pnlVals);
+      if(pnlMin===pnlMax){ pnlMin-=10; pnlMax+=10; }
+      var padL=28, padR=10, padT=10, padB=20, plotW=W-padL-padR, plotH=H-padT-padB;
+      ctx.clearRect(0,0,W,H);
+      ctx.strokeStyle='rgba(201,168,76,0.08)'; ctx.lineWidth=1;
+      for(var i=0;i<=4;i++){ var y=padT + (i/4)*plotH; ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W-padR, y); ctx.stroke(); }
+      ctx.strokeStyle='#C9A84C'; ctx.lineWidth=1.6; ctx.beginPath();
+      var first=true;
+      for(var i=0;i<days;i++){ if(comp[i]===null){ first=true; continue; } var x=padL + (i/(days-1))*plotW; var y=padT + (1 - comp[i]/100)*plotH; if(first){ ctx.moveTo(x,y); first=false; } else ctx.lineTo(x,y); }
+      ctx.stroke();
+      for(var i=0;i<days;i++){ if(pnls[i]===null) continue; var x=padL + (i/(days-1))*plotW; var y=padT + (1 - (pnls[i]-pnlMin)/(pnlMax-pnlMin||1))*plotH; ctx.fillStyle=pnls[i]>=0?'#27AE60':'#C0392B'; ctx.fillRect(x-2, y-6, 4, 12); }
+      ctx.fillStyle='#8A8070'; ctx.font='9px DM Sans'; ctx.textAlign='center';
+      for(var i=0;i<days;i+=7){ var x=padL + (i/(days-1))*plotW; ctx.fillText(labels[i], x, H-4); }
+    })();
+    // sync checklist items for Daily Record
+    beforeItems = playbookData["03"].before.slice();
+    afterItems = playbookData["03"].after.slice();
+    renderCheckboxes();
+  }
+
+  // Checklist items (synced from playbook CMS)
+  var beforeItems = playbookData["03"].before.slice();
+  var afterItems = playbookData["03"].after.slice();
+  renderPlaybook();
+  // ── Ticker (alive like Ledger/Arc) ──
+  function buildTicker(){
+    var el=document.getElementById('tickerInner'); if(!el) return;
+    var recs=(function(){ try{ return JSON.parse(localStorage.getItem('xau_playbook_records')||'[]'); }catch{return []} })();
+    var total=beforeItems.length+afterItems.length;
+    var avg=0; if(recs.length){ var s=0; recs.forEach(function(r){ var c=0; Object.keys(r.checklist).forEach(function(k){ if(r.checklist[k]) c++; }); s+=c/total; }); avg=Math.round(s/recs.length*100); }
+    var lastPnl=null; if(recs.length){ var sorted=recs.slice().sort(function(a,b){return b.date.localeCompare(a.date)}); for(var i=0;i<sorted.length;i++) if(sorted[i].pnl!=null){ lastPnl=sorted[i].pnl; break; } }
+    var parts=[
+      '<b>PLAYBOOK</b> <span style="color:var(--gold)">'+avg+'% AVG</span>',
+      '<b>RECORDS</b> '+recs.length,
+      '<b>LAST P&L</b> <span style="color:'+(lastPnl==null?'var(--text-dim)':(lastPnl>=0?'var(--green)':'var(--red)'))+'">'+(lastPnl==null?'—':(lastPnl>=0?'+':'')+Number(lastPnl).toFixed(2))+'</span>',
+      '<b>XAU/USD</b> Rewards Patience'
+    ];
+    el.innerHTML=parts.map(function(p){ return '<span>'+p+'</span><span style="color:var(--border)">◆</span>'; }).join('');
+  }
+  buildTicker(); setInterval(buildTicker, 4000);
+  function renderCMSEditor(){
+    var c=document.getElementById('cmsEditor'); if(!c) return;
+    var html='';
+    ["01","02","03","04","05"].forEach(function(k){
+      var sec=playbookData[k];
+      html+='<div style="border:1px solid var(--border-dim);border-radius:6px;padding:10px;background:var(--bg4)">';
+      html+='<div style="font-size:0.7rem;color:var(--text-muted);margin-bottom:4px">'+k+' — '+escapeHtml(sec.title)+'</div>';
+      html+='<input data-k="'+k+'" data-field="title" value="'+escapeHtml(sec.title)+'" placeholder="Title" style="width:100%;padding:6px 8px;margin-bottom:6px;border:1px solid var(--border-dim);border-radius:4px;background:var(--bg3);color:var(--text);font-size:0.82rem">';
+      if(k==="03"){
+        html+='<textarea data-k="03" data-field="before" placeholder="Before entry — one per line" style="width:100%;min-height:60px;padding:6px 8px;border:1px solid var(--border-dim);border-radius:4px;background:var(--bg3);color:var(--text);font-size:0.82rem;margin-bottom:6px">'+escapeHtml(sec.before.join("\n"))+'</textarea>';
+        html+='<textarea data-k="03" data-field="after" placeholder="After entry — one per line" style="width:100%;min-height:60px;padding:6px 8px;border:1px solid var(--border-dim);border-radius:4px;background:var(--bg3);color:var(--text);font-size:0.82rem">'+escapeHtml(sec.after.join("\n"))+'</textarea>';
+      } else {
+        var txt=(sec.items||[]).join("\n");
+        if(k==="02") txt=sec.items.join("\n");
+        html+='<textarea data-k="'+k+'" data-field="items" placeholder="One item per line — for 02 use | to separate title|lines" style="width:100%;min-height:70px;padding:6px 8px;border:1px solid var(--border-dim);border-radius:4px;background:var(--bg3);color:var(--text);font-size:0.82rem">'+escapeHtml(txt)+'</textarea>';
+      }
+      html+='</div>';
+    });
+    c.innerHTML=html;
+  }
+  window.saveCMS = function(){
+    var editor=document.getElementById('cmsEditor');
+    if(!editor) return;
+    var inputs=editor.querySelectorAll('input[data-k], textarea[data-k]');
+    var newData=JSON.parse(JSON.stringify(playbookData));
+    inputs.forEach(function(el){
+      var k=el.getAttribute('data-k'), f=el.getAttribute('data-field');
+      var val=el.value;
+      if(f==="title") newData[k].title=val.trim()||newData[k].title;
+      else if(f==="before") newData[k].before=val.split("\n").map(function(s){return s.trim()}).filter(Boolean);
+      else if(f==="after") newData[k].after=val.split("\n").map(function(s){return s.trim()}).filter(Boolean);
+      else if(f==="items") {
+        newData[k].items=val.split("\n").map(function(s){return s.trim()}).filter(Boolean);
+      }
+    });
+    playbookData=newData;
+    savePlaybook(playbookData);
+    beforeItems=playbookData["03"].before.slice();
+    afterItems=playbookData["03"].after.slice();
+    renderPlaybook();
+    renderCheckboxes();
+    renderHistory();
+    showToast('Playbook saved');
+    closeSettings();
+  };
+  // hook CMS editor on settings open
+  var _origOpenSettings = window.openSettings;
+  window.openSettings = function(){ if(typeof _origOpenSettings==='function') _origOpenSettings(); renderCMSEditor(); };
+
+  // Render checkboxes
+  function renderCheckboxes(){
+    beforeGroup.innerHTML = '';
+    afterGroup.innerHTML = '';
+    beforeItems.forEach(function(item){
+      var row = document.createElement('label');
+      row.className = 'check-row';
+      row.innerHTML = '<input type="checkbox"><span class="check-label">' + item + '</span>';
+      beforeGroup.appendChild(row);
+    });
+    afterItems.forEach(function(item){
+      var row = document.createElement('label');
+      row.className = 'check-row';
+      row.innerHTML = '<input type="checkbox"><span class="check-label">' + item + '</span>';
+      afterGroup.appendChild(row);
+    });
+  }
+  renderCheckboxes();
+
+  // Save record
+  saveBtn.addEventListener('click', function(){
+    var date = recDate.value;
+    if(!date){
+      showToast('Please select a date.', 'error');
+      return;
+    }
+
+    var beforeChecks = beforeGroup.querySelectorAll('input[type="checkbox"]');
+    var afterChecks = afterGroup.querySelectorAll('input[type="checkbox"]');
+    var checklist = {};
+    beforeItems.forEach(function(item, i){
+      checklist['before_' + i] = beforeChecks[i] ? beforeChecks[i].checked : false;
+    });
+    afterItems.forEach(function(item, i){
+      checklist['after_' + i] = afterChecks[i] ? afterChecks[i].checked : false;
+    });
+    var pnlVal = recPnl ? parseFloat(recPnl.value) : null;
+    if(isNaN(pnlVal)) pnlVal = null;
+    var imgVal = recImageData;
+
+    var records = JSON.parse(localStorage.getItem('xau_playbook_records') || '[]');
+    records.forEach(function(r){ if(!r.id) r.id = r.savedAt || Date.now().toString(); });
+
+    if(editingId){
+      var eIdx = -1;
+      for(var k=0;k<records.length;k++){ if(records[k].id===editingId){ eIdx=k; break; } }
+      if(eIdx!==-1){
+        records[eIdx].date = date;
+        records[eIdx].checklist = checklist;
+        records[eIdx].notes = recNotes.value.trim();
+        records[eIdx].pnl = pnlVal;
+        if(imgVal) records[eIdx].image = imgVal;
+        else if(recImageData===null && recImagePreview.style.display==='none') delete records[eIdx].image;
+        records[eIdx].savedAt = new Date().toISOString();
+      }
+      editingId=null;
+      saveBtn.textContent='Save Record';
+    } else {
+      var record = {
+        id: Date.now().toString(),
+        date: date,
+        checklist: checklist,
+        notes: recNotes.value.trim(),
+        pnl: pnlVal,
+        image: imgVal,
+        savedAt: new Date().toISOString()
+      };
+      var idx = -1;
+      for(var k=0;k<records.length;k++){ if(records[k].date === date){ idx=k; break; } }
+      if(idx !== -1){
+        record.id = records[idx].id;
+        records[idx] = record;
+      } else {
+        records.push(record);
+      }
+    }
+    records.sort(function(a, b){
+      return b.date.localeCompare(a.date) || b.savedAt.localeCompare(a.savedAt);
+    });
+    localStorage.setItem('xau_playbook_records', JSON.stringify(records));
+
+    // Reset form
+    recNotes.value = '';
+    if(recPnl) recPnl.value='';
+    clearImage();
+    beforeChecks.forEach(function(cb){ cb.checked = false; });
+    afterChecks.forEach(function(cb){ cb.checked = false; });
+    editingId=null;
+    saveBtn.textContent='Save Record';
+
+    var totalItems = beforeItems.length + afterItems.length;
+    var checked = 0; Object.keys(checklist).forEach(function(k){ if(checklist[k]) checked++; });
+    if(checked/totalItems < 0.5) playErrorBuzz(); else playTick();
+    renderHistory();
+    showToast('Record saved for ' + formatDate(date) + '.');
+  });
+
+  // Reset form
+  resetBtn.addEventListener('click', function(){
+    recNotes.value = '';
+    if(recPnl) recPnl.value='';
+    clearImage();
+    var allChecks = beforeGroup.querySelectorAll('input[type="checkbox"]');
+    allChecks.forEach(function(cb){ cb.checked = false; });
+    var afterChecks = afterGroup.querySelectorAll('input[type="checkbox"]');
+    afterChecks.forEach(function(cb){ cb.checked = false; });
+    editingId=null;
+    saveBtn.textContent='Save Record';
+  });
+
+  function loadRecordForEdit(id){
+    var records = JSON.parse(localStorage.getItem('xau_playbook_records') || '[]');
+    var rec = records.find(function(r){ return r.id===id; });
+    if(!rec) return;
+    editingId=id;
+    recDate.value=rec.date;
+    var beforeChecks = beforeGroup.querySelectorAll('input[type="checkbox"]');
+    var afterChecks = afterGroup.querySelectorAll('input[type="checkbox"]');
+    beforeItems.forEach(function(_,i){ if(beforeChecks[i]) beforeChecks[i].checked = !!rec.checklist['before_'+i]; });
+    afterItems.forEach(function(_,i){ if(afterChecks[i]) afterChecks[i].checked = !!rec.checklist['after_'+i]; });
+    recNotes.value=rec.notes||'';
+    if(recPnl) recPnl.value = rec.pnl!=null ? rec.pnl : '';
+    if(rec.image){ recImageData=rec.image; recImagePreview.src=recImageData; recImagePreview.style.display='block'; } else { clearImage(); }
+    saveBtn.textContent='Update Record';
+    switchTab('record');
+    window.scrollTo({top:0, behavior:'smooth'});
+    showToast('Editing ' + formatDate(rec.date));
+  }
+
+  // ── History ──
+  var histList = document.getElementById('histList');
+  var histEmpty = document.getElementById('histEmpty');
+  var filterButtons = document.querySelectorAll('.hist-filter .btn');
+
+  function formatDate(dateStr){
+    var d = new Date(dateStr + 'T00:00:00');
+    return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+  }
+
+  function renderHistory(filter){
+    var recordsAll = JSON.parse(localStorage.getItem('xau_playbook_records') || '[]');
+    // stats bar (always on full data)
+    (function updateStats(){
+      var bar=document.getElementById('statsBar');
+      if(!bar) return;
+      if(!recordsAll.length){ bar.style.display='none'; return; }
+      bar.style.display='block';
+      var totalItems=beforeItems.length+afterItems.length;
+      var avg=0; recordsAll.forEach(function(r){ var c=0; Object.keys(r.checklist).forEach(function(k){ if(r.checklist[k]) c++; }); avg+=c/totalItems; });
+      avg=recordsAll.length? Math.round((avg/recordsAll.length)*100) : 0;
+      document.getElementById('statsAvg').textContent=avg+'%';
+      document.getElementById('statsCount').textContent=recordsAll.length+' records';
+      // sparkline last 30 days
+      var svg=document.getElementById('sparkline');
+      if(svg){
+        var days=30, vals=[];
+        for(var i=days-1;i>=0;i--){
+          var d=new Date(); d.setDate(d.getDate()-i);
+          var key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+          var rec=recordsAll.find(function(r){return r.date===key});
+          if(rec){ var cc=0; Object.keys(rec.checklist).forEach(function(k){ if(rec.checklist[k]) cc++; }); vals.push(Math.round(cc/totalItems*100)); } else vals.push(null);
+        }
+        var w=svg.clientWidth||300, h=32, pad=2;
+        var pts=vals.map(function(v,i){
+          if(v===null) return null;
+          var x=(i/(days-1))*w;
+          var y=h - pad - (v/100)*(h-pad*2);
+          return x+','+y;
+        }).filter(Boolean).join(' ');
+        var has=vals.some(function(v){return v!==null});
+        if(!has){ svg.innerHTML=''; } else {
+          var minY=Math.min.apply(null, vals.filter(function(v){return v!==null}));
+          svg.innerHTML='<polyline fill="none" stroke="#C9A84C" stroke-width="1.6" points="'+pts+'" opacity="0.95"/><polyline fill="rgba(201,168,76,0.08)" stroke="none" points="'+pts+' '+w+','+h+' 0,'+h+'"/>'
+            + vals.map(function(v,i){ if(v===null) return ''; var x=(i/(days-1))*w, y=h - pad - (v/100)*(h-pad*2); return '<circle cx="'+x+'" cy="'+y+'" r="1.8" fill="#C9A84C" opacity="0.9"/>'; }).join('');
+        }
+      }
+    })();
+
+    var records = recordsAll.slice();
+
+    if(filter && filter !== 'all'){
+      var cutoff = new Date();
+      cutoff.setDate(cutoff.getDate() - parseInt(filter, 10));
+      var cutoffStr = cutoff.getFullYear() + '-' +
+        String(cutoff.getMonth() + 1).padStart(2, '0') + '-' +
+        String(cutoff.getDate()).padStart(2, '0');
+      records = records.filter(function(r){
+        return r.date >= cutoffStr;
+      });
+    }
+
+    // search by notes/date
+    var qEl=document.getElementById('histSearch');
+    var q=qEl ? qEl.value.trim().toLowerCase() : '';
+    if(q){
+      records = records.filter(function(r){
+        return (r.date && r.date.toLowerCase().includes(q)) || (r.notes && r.notes.toLowerCase().includes(q));
+      });
+    }
+
+    // edge chart — History: respects 7/30/search (filtered records), Playbook stays 30-day overview
+    (function(){
+      try{
+        var edgeWrap=document.getElementById('edgeChartWrap');
+        var edgeCanvas=document.getElementById('edgeChart');
+        if(!edgeWrap || !edgeCanvas) return;
+        var totalItems = beforeItems.length+afterItems.length;
+        var hasPnl = records.some(function(r){ return r.pnl!=null; });
+        if(!hasPnl){ edgeWrap.style.display='none'; return; }
+        edgeWrap.style.display='block';
+        var ctx=edgeCanvas.getContext('2d');
+        var W=edgeCanvas.width= edgeCanvas.clientWidth||300;
+        var H=120;
+        edgeCanvas.height=H;
+        var days = filter==='7' ? 7 : filter==='30' ? 30 : 30;
+        var comp=[], pnls=[], labels=[];
+        for(var i=days-1;i>=0;i--){
+          var d=new Date(); d.setDate(d.getDate()-i);
+          var key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+          var rec=records.find(function(r){return r.date===key});
+          if(rec){
+            var cc=0; Object.keys(rec.checklist).forEach(function(k){ if(rec.checklist[k]) cc++; });
+            comp.push(Math.round(cc/totalItems*100));
+            pnls.push(rec.pnl!=null ? Number(rec.pnl) : null);
+          } else { comp.push(null); pnls.push(null); }
+          labels.push(key.slice(5));
+        }
+        var pnlVals=pnls.filter(function(v){return v!==null});
+        if(!pnlVals.length){ edgeWrap.style.display='none'; return; }
+        var pnlMin=Math.min.apply(null, pnlVals), pnlMax=Math.max.apply(null, pnlVals);
+        if(pnlMin===pnlMax){ pnlMin-=10; pnlMax+=10; }
+        var padL=28, padR=10, padT=10, padB=20;
+        var plotW=W-padL-padR, plotH=H-padT-padB;
+        ctx.clearRect(0,0,W,H);
+        ctx.strokeStyle='rgba(201,168,76,0.08)'; ctx.lineWidth=1;
+        for(var i=0;i<=4;i++){ var y=padT + (i/4)*plotH; ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W-padR, y); ctx.stroke(); }
+        ctx.strokeStyle='#C9A84C'; ctx.lineWidth=1.6; ctx.beginPath();
+        var first=true;
+        for(var i=0;i<days;i++){ if(comp[i]===null) { first=true; continue; } var x=padL + (i/(days-1))*plotW; var y=padT + (1 - comp[i]/100)*plotH; if(first){ ctx.moveTo(x,y); first=false; } else ctx.lineTo(x,y); }
+        ctx.stroke();
+        for(var i=0;i<days;i++){ if(pnls[i]===null) continue; var x=padL + (i/(days-1))*plotW; var y=padT + (1 - (pnls[i]-pnlMin)/(pnlMax-pnlMin||1))*plotH; ctx.fillStyle=pnls[i]>=0?'#27AE60':'#C0392B'; ctx.fillRect(x-2, y-6, 4, 12); }
+        ctx.fillStyle='#8A8070'; ctx.font='9px DM Sans'; ctx.textAlign='center';
+        for(var i=0;i<days;i+=7){ var x=padL + (i/(days-1))*plotW; ctx.fillText(labels[i], x, H-4); }
+      }catch(e){ console.error('edge chart', e); }
+    })();
+
+    // Sort by date descending
+    records.sort(function(a, b){
+      return b.date.localeCompare(a.date) || b.savedAt.localeCompare(a.savedAt);
+    });
+
+    histList.innerHTML = '';
+    if(records.length === 0){
+      histEmpty.style.display = 'block';
+      return;
+    }
+    histEmpty.style.display = 'none';
+
+    records.forEach(function(record){
+      if(!record.id) record.id = record.savedAt || Date.now().toString();
+      var totalItems = beforeItems.length + afterItems.length;
+      var checkedCount = 0;
+      Object.keys(record.checklist).forEach(function(key){
+        if(record.checklist[key]) checkedCount++;
+      });
+      var summary = checkedCount + '/' + totalItems + ' followed';
+
+      var notesPreview = '';
+      if(record.notes && record.notes.length > 0){
+        notesPreview = record.notes.length > 80
+          ? record.notes.substring(0, 80) + '...'
+          : record.notes;
+      }
+
+      var item = document.createElement('div');
+      item.className = 'hist-item';
+      item.setAttribute('data-id', record.id);
+      var pnlHtml = record.pnl!=null ? '<span class="hist-score" style="color:'+(record.pnl>=0?'var(--green)':'var(--red)')+'">' + (record.pnl>=0?'+':'') + Number(record.pnl).toFixed(2) + '</span>' : '';
+      var imgHtml = record.image ? '<span style="color:var(--gold);font-size:10px" title="Has image">◉ IMG</span>' : '';
+      item.innerHTML =
+        '<span class="hist-date">' + formatDate(record.date) + '</span>' +
+        '<span class="hist-score">' + summary + '</span>' +
+        pnlHtml + imgHtml +
+        (notesPreview ? '<span class="hist-notes">' + escapeHtml(notesPreview) + '</span>' : '') +
+        '<div class="hist-actions">' +
+          '<button class="hist-btn" data-action="view" data-id="' + record.id + '">View</button>' +
+          '<button class="hist-btn" data-action="edit" data-id="' + record.id + '">Edit</button>' +
+          '<button class="hist-btn" data-action="delete" data-id="' + record.id + '" style="color:#ef4444;border-color:#fca5a5;">Delete</button>' +
+        '</div>';
+      histList.appendChild(item);
+    });
+
+    window.closeView = function(){ document.getElementById('viewModal').classList.remove('show'); };
+    // Attach event listeners — use id to avoid date collision
+    histList.querySelectorAll('[data-action="edit"]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var id = btn.getAttribute('data-id');
+        loadRecordForEdit(id);
+      });
+    });
+    histList.querySelectorAll('[data-action="view"]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var id = btn.getAttribute('data-id');
+        var record = records.find(function(r){ return r.id === id; });
+        if(record){
+          var totalItems = beforeItems.length + afterItems.length;
+          var checkedCount = 0;
+          Object.keys(record.checklist).forEach(function(k){ if(record.checklist[k]) checkedCount++; });
+          var sum = checkedCount + '/' + totalItems + ' followed';
+          var html = '<div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:12px">'+formatDate(record.date)+' · '+sum+'</div>';
+          if(record.pnl!=null) html+='<div style="margin-bottom:8px;font-size:0.82rem;color:'+(record.pnl>=0?'var(--green)':'var(--red)')+'">P&L: '+(record.pnl>=0?'+':'')+Number(record.pnl).toFixed(2)+'</div>';
+          html += '<div class="view-check">';
+          beforeItems.forEach(function(item,i){ var on=record.checklist['before_'+i]; html+='<div class="view-row"><span class="check '+(on?'on':'')+'">'+(on?'✓':'')+'</span><span>'+escapeHtml(item)+'</span></div>'; });
+          afterItems.forEach(function(item,i){ var on=record.checklist['after_'+i]; html+='<div class="view-row"><span class="check '+(on?'on':'')+'">'+(on?'✓':'')+'</span><span>'+escapeHtml(item)+'</span></div>'; });
+          html += '</div>';
+          if(record.notes) html+='<div class="view-notes">'+escapeHtml(record.notes)+'</div>';
+          else html+='<div class="view-notes" style="color:var(--text-muted);font-style:italic">(no notes)</div>';
+          if(record.image) html+='<img src="'+record.image+'" style="max-width:100%;margin-top:12px;border-radius:6px;border:1px solid var(--border-dim);object-fit:contain">';
+          document.getElementById('viewBody').innerHTML=html;
+          document.getElementById('viewTitle').textContent=formatDate(record.date)+' · '+sum;
+          document.getElementById('viewModal').classList.add('show');
+        }
+      });
+    });
+
+    histList.querySelectorAll('[data-action="delete"]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var id = btn.getAttribute('data-id');
+        var rec = records.find(function(r){ return r.id === id; });
+        var label = rec ? formatDate(rec.date) : 'this record';
+        if(confirm('Delete record for ' + label + '?')){
+          records = records.filter(function(r){ return r.id !== id; });
+          localStorage.setItem('xau_playbook_records', JSON.stringify(records));
+          renderHistory(currentFilter);
+          showToast('Record deleted', 'success');
+        }
+      });
+    });
+  }
+
+  var currentFilter = 'all';
+
+  filterButtons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filterButtons.forEach(function(b){ b.classList.remove('active'); });
+      this.classList.add('active');
+      currentFilter = this.getAttribute('data-filter');
+      renderHistory(currentFilter);
+    });
+  });
+
+  // Select "All time" by default
+  var allBtn = document.querySelector('.hist-filter .btn[data-filter="all"]');
+  if(allBtn) allBtn.classList.add('active');
+
+  renderHistory();
+
+  function escapeHtml(str){
+    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  // ── Data Export/Import/PDF ──
+  window.exportJSON = function(){
+    var records = JSON.parse(localStorage.getItem('xau_playbook_records') || '[]');
+    if(!records.length) return showToast('No records to export', 'error');
+    var blob = new Blob([JSON.stringify(records, null, 2)], {type:'application/json'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='xau_playbook_'+new Date().toISOString().slice(0,10)+'.json'; a.click(); URL.revokeObjectURL(a.href);
+    showToast('JSON exported');
+  };
+  window.exportCSV = function(){
+    var records = JSON.parse(localStorage.getItem('xau_playbook_records') || '[]');
+    if(!records.length) return showToast('No records to export', 'error');
+    var header=['date','before_0','before_1','before_2','before_3','after_0','after_1','after_2','after_3','after_4','pnl','notes','savedAt'];
+    var rows=[header.join(',')];
+    records.forEach(function(r){
+      var vals=[r.date];
+      beforeItems.forEach(function(_,i){ vals.push(r.checklist['before_'+i]?'1':'0'); });
+      afterItems.forEach(function(_,i){ vals.push(r.checklist['after_'+i]?'1':'0'); });
+      vals.push(r.pnl!=null?r.pnl:'');
+      vals.push('"' + (r.notes||'').replace(/"/g,'""') + '"');
+      vals.push(r.savedAt||'');
+      rows.push(vals.join(','));
+    });
+    var blob=new Blob([rows.join('\n')],{type:'text/csv'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='xau_playbook_'+new Date().toISOString().slice(0,10)+'.csv'; a.click(); URL.revokeObjectURL(a.href);
+    showToast('CSV exported');
+  };
+  window.exportPDF = function(){
+    var records = JSON.parse(localStorage.getItem('xau_playbook_records') || '[]');
+    if(!records.length) return showToast('No records to export', 'error');
+    var w=window.open('','_blank');
+    var rows=records.map(function(r){
+      var total=beforeItems.length+afterItems.length, cnt=0;
+      Object.keys(r.checklist).forEach(function(k){ if(r.checklist[k]) cnt++; });
+      var pnl = r.pnl!=null ? (r.pnl>=0?'+':'')+Number(r.pnl).toFixed(2) : '—';
+      var img = r.image ? '<img src="'+r.image+'" style="max-width:120px;max-height:80px;border:1px solid #ccc;border-radius:4px">' : '—';
+      return '<tr><td>'+r.date+'</td><td>'+cnt+'/'+total+'</td><td>'+pnl+'</td><td>'+escapeHtml(r.notes||'')+'</td><td>'+img+'</td><td>'+(r.savedAt||'').slice(0,10)+'</td></tr>';
+    }).join('');
+    w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>XAU Playbook Report</title><style>body{font-family:monospace;padding:24px}h1{font-size:18px}table{width:100%;border-collapse:collapse;margin-top:16px}th,td{border:1px solid #ccc;padding:6px 8px;font-size:11px;text-align:left;vertical-align:top}th{background:#f5f5f5}img{max-width:120px}</style></head><body><h1>XAU/USD PLAYBOOK — Records</h1><p>'+records.length+' records · '+new Date().toLocaleDateString()+'</p><table><tr><th>Date</th><th>Score</th><th>P&L</th><th>Notes</th><th>Image</th><th>Saved</th></tr>'+rows+'</table><script>setTimeout(function(){window.print()},300)<\/script></body></html>');
+    w.document.close();
+    showToast('PDF opened — print to save');
+  };
+  document.getElementById('importData').addEventListener('change', function(e){
+    var f=e.target.files[0]; if(!f) return;
+    if(f.name.endsWith('.json')){
+      var r=new FileReader(); r.onload=function(ev){
+        try{ var data=JSON.parse(ev.target.result); if(!Array.isArray(data)) throw 'invalid'; localStorage.setItem('xau_playbook_records', JSON.stringify(data)); renderHistory(currentFilter); showToast(data.length+' records imported'); }catch{ showToast('Invalid JSON', 'error'); }
+      }; r.readAsText(f);
+    } else {
+      var r=new FileReader(); r.onload=function(ev){
+        try{
+          var lines=ev.target.result.split('\n').map(function(l){return l.trim()}).filter(Boolean);
+          if(lines.length<2) throw 'empty';
+          var count=0, recs=[];
+          for(var i=1;i<lines.length;i++){
+            var cols=lines[i].split(',');
+            var date=(cols[0]||'').replace(/"/g,'').trim();
+            if(!date) continue;
+            var checklist={};
+            beforeItems.forEach(function(_,j){ checklist['before_'+j]=cols[1+j]==='1'; });
+            afterItems.forEach(function(_,j){ checklist['after_'+j]=cols[1+beforeItems.length+j]==='1'; });
+            var pnlIdx=1+beforeItems.length+afterItems.length;
+            var hasPnl = cols.length>12;
+            var pnlVal = hasPnl && cols[pnlIdx] ? parseFloat(cols[pnlIdx]) : null;
+            if(isNaN(pnlVal)) pnlVal=null;
+            var notesIdx = hasPnl ? pnlIdx+1 : pnlIdx;
+            var savedIdx = notesIdx+1;
+            var notes=(cols[notesIdx]||'').replace(/^"|"$/g,'').replace(/""/g,'"');
+            var savedAt=cols[savedIdx]||new Date().toISOString();
+            recs.push({id:Date.now().toString()+(count++), date:date, checklist:checklist, notes:notes, pnl:pnlVal, savedAt:savedAt});
+          }
+          if(!recs.length) throw 'no valid rows';
+          var existing=JSON.parse(localStorage.getItem('xau_playbook_records')||'[]');
+          recs.forEach(function(nr){ var idx=-1; for(var k=0;k<existing.length;k++) if(existing[k].date===nr.date) idx=k; if(idx!==-1) existing[idx]=nr; else existing.push(nr); });
+          existing.sort(function(a,b){ return b.date.localeCompare(a.date)||b.savedAt.localeCompare(a.savedAt); });
+          localStorage.setItem('xau_playbook_records', JSON.stringify(existing));
+          renderHistory(currentFilter); showToast(count+' CSV records imported');
+        }catch(err){ showToast('CSV import failed: '+(err.message||err), 'error'); }
+      }; r.readAsText(f);
+    }
+    e.target.value='';
+  });
+
+  if('serviceWorker' in navigator){ navigator.serviceWorker.register('./sw.js').catch(function(){}); }
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  var wrap=document.getElementById('cubeWrap');
+  if(!wrap || !window.THREE) { console.warn('cube: no wrap or THREE'); if(wrap) wrap.innerHTML='<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:10px"><div style="width:84px;height:42px;background:linear-gradient(135deg,#D4AF37,#F2D272);border-radius:4px;transform:perspective(200px) rotateX(12deg);box-shadow:0 4px 12px rgba(212,175,55,0.4)"></div><div style="display:flex;gap:8px"><div style="width:84px;height:42px;background:linear-gradient(135deg,#D4AF37,#F2D272);border-radius:4px;transform:perspective(200px) rotateX(12deg);box-shadow:0 4px 12px rgba(212,175,55,0.4)"></div><div style="width:84px;height:42px;background:linear-gradient(135deg,#D4AF37,#F2D272);border-radius:4px;transform:perspective(200px) rotateX(12deg);box-shadow:0 4px 12px rgba(212,175,55,0.4)"></div></div><div style="color:var(--gold);font-family:\'Cormorant Garamond\',serif;letter-spacing:2px;font-size:13px;margin-top:4px">XAU/USD PLAYBOOK</div></div>'; return; }
+  function getSize(){ var w=wrap.clientWidth, h=wrap.clientHeight; if(!w) w=wrap.parentElement ? wrap.parentElement.clientWidth : 1100; if(!h) h=220; return {W:w, H:h}; }
+  var _sz=getSize(); var W=_sz.W, H=_sz.H;
+  function hasWebGL(){ try{ var c=document.createElement('canvas'); return !!(c.getContext('webgl')||c.getContext('webgl2')||c.getContext('experimental-webgl'));}catch(e){return false;}}
+  if(!hasWebGL()){ console.warn('cube: no WebGL, showing CSS fallback'); wrap.innerHTML='<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:10px"><div style="width:84px;height:42px;background:linear-gradient(135deg,#D4AF37,#F2D272);border-radius:4px;transform:perspective(200px) rotateX(12deg);box-shadow:0 4px 12px rgba(212,175,55,0.4)"></div><div style="display:flex;gap:8px"><div style="width:84px;height:42px;background:linear-gradient(135deg,#D4AF37,#F2D272);border-radius:4px;transform:perspective(200px) rotateX(12deg);box-shadow:0 4px 12px rgba(212,175,55,0.4)"></div><div style="width:84px;height:42px;background:linear-gradient(135deg,#D4AF37,#F2D272);border-radius:4px;transform:perspective(200px) rotateX(12deg);box-shadow:0 4px 12px rgba(212,175,55,0.4)"></div></div><div style="color:var(--gold);font-family:\'Cormorant Garamond\',serif;letter-spacing:2px;font-size:13px;margin-top:4px">XAU/USD PLAYBOOK</div></div>'; return; }
+  var scene=new THREE.Scene();
+  scene.fog=new THREE.FogExp2(0x080808,0.035);
+  var camera=new THREE.PerspectiveCamera(45, W/H, 0.1, 1000);
+  camera.position.set(0,0,28);
+  var renderer=new THREE.WebGLRenderer({antialias:true, alpha:true});
+  renderer.setSize(W,H); renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  wrap.appendChild(renderer.domElement);
+  var ambient=new THREE.AmbientLight(0x2a2420,1.8); scene.add(ambient);
+  var keyLight=new THREE.DirectionalLight(0xC9A84C,2.0); keyLight.position.set(8,10,14); scene.add(keyLight);
+  var rimLight=new THREE.DirectionalLight(0x4a6a9a,0.25); rimLight.position.set(-10,-6,-10); scene.add(rimLight);
+  function rasterizeCanvasToPoints(drawFn,cw,ch,scale,step){
+    var c=document.createElement('canvas'); c.width=cw; c.height=ch;
+    var ctx=c.getContext('2d'); ctx.fillStyle='#000'; ctx.fillRect(0,0,cw,ch); ctx.fillStyle='#fff'; drawFn(ctx,cw,ch);
+    var img=ctx.getImageData(0,0,cw,ch).data; var pts=[];
+    for(var y=0;y<ch;y+=step){ for(var x=0;x<cw;x+=step){ var idx=(y*cw+x)*4; if(img[idx]>128) pts.push({x:(x-cw/2)*scale,y:-(y-ch/2)*scale});}}
+    return pts;
+  }
+  function rasterizeTextToPoints(text,step){
+    return rasterizeCanvasToPoints(function(ctx,cw,ch){ ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.font='700 80px "DM Sans", sans-serif'; ctx.fillText(text,cw/2,ch/2+6);}, 1000, 180, 0.055, step);
+  }
+  function rasterizeBullionToPoints(step){
+    function drawBar(ctx,cx,cy,w,h,taper){ var topW=w*(1-taper); ctx.beginPath(); ctx.moveTo(cx-topW/2,cy-h/2); ctx.lineTo(cx+topW/2,cy-h/2); ctx.lineTo(cx+w/2,cy+h/2); ctx.lineTo(cx-w/2,cy+h/2); ctx.closePath(); ctx.fill();}
+    return rasterizeCanvasToPoints(function(ctx,cw,ch){
+      var barW=120,barH=52,gapH=10,gapV=36,taper=0.2, midY=ch/2;
+      drawBar(ctx,cw/2 - barW/2 - gapH/2, midY + barH/2 + gapV/2, barW, barH, taper);
+      drawBar(ctx,cw/2 + barW/2 + gapH/2, midY + barH/2 + gapV/2, barW, barH, taper);
+      drawBar(ctx,cw/2, midY - barH/2 - gapV/2, barW, barH, taper);
+    }, 1000, 200, 0.055, step);
+  }
+  function rasterizeAtTargetDensity(fn,target){
+    var lo=1,hi=16,best=null;
+    for(var i=0;i<6;i++){ var step=Math.max(1,Math.round((lo+hi)/2)); var pts=fn(step); if(!best||Math.abs(pts.length-target)<Math.abs(best.length-target)) best=pts; if(pts.length>target) lo=step+1; else hi=step-1; if(lo>hi) break;}
+    return best;
+  }
+  function initCube(){
+    try{
+    var TARGET=3600;
+    var gold=rasterizeAtTargetDensity(function(s){return rasterizeTextToPoints('GOLD',s)}, TARGET);
+    var xau=rasterizeAtTargetDensity(function(s){return rasterizeTextToPoints('XAUUSD',s)}, TARGET);
+    var bull=rasterizeAtTargetDensity(function(s){return rasterizeBullionToPoints(s)}, TARGET);
+    var COUNT=Math.min(gold.length,xau.length,bull.length);
+    function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+    shuffle(gold);shuffle(xau);shuffle(bull);
+    var toVec3=function(pts){ return pts.slice(0,COUNT).map(function(p){ return new THREE.Vector3(p.x,p.y,(Math.random()-0.5)*0.04);});};
+    var shapes=[toVec3(gold),toVec3(xau),toVec3(bull)];
+    var geometry=new THREE.BoxGeometry(0.5,0.22,0.32);
+    var material=new THREE.MeshStandardMaterial({color:0xffffff,metalness:0.35,roughness:0.45,emissive:0x4a3a10,emissiveIntensity:0.6});
+    var mesh=new THREE.InstancedMesh(geometry,material,COUNT); scene.add(mesh);
+    var colorA=new THREE.Color(0xC9A84C), colorB=new THREE.Color(0xE8C97A);
+    var cols=new Float32Array(COUNT*3);
+    for(var i=0;i<COUNT;i++){ var c=Math.random()<0.75?colorA:colorB; cols[i*3]=c.r; cols[i*3+1]=c.g; cols[i*3+2]=c.b; }
+    geometry.setAttribute('instanceColor', new THREE.InstancedBufferAttribute(cols,3));
+    material.onBeforeCompile=function(shader){
+      shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 instanceColor;\nvarying vec3 vInstanceColor;');
+      shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvInstanceColor = instanceColor;');
+      shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vInstanceColor;');
+      shader.fragmentShader=shader.fragmentShader.replace('vec4 diffuseColor = vec4( diffuse, opacity );','vec4 diffuseColor = vec4( diffuse * vInstanceColor, opacity );');
+    };
+    var dummy=new THREE.Object3D();
+    var delay=new Float32Array(COUNT); for(var i=0;i<COUNT;i++) delay[i]=Math.random()*0.4;
+    var burstDir=[], tumbleAxis=[];
+    for(var i=0;i<COUNT;i++){
+      var theta=Math.random()*Math.PI*2, phi=Math.acos(Math.random()*2-1);
+      burstDir.push(new THREE.Vector3(Math.sin(phi)*Math.cos(theta),Math.sin(phi)*Math.sin(theta),Math.cos(phi)*0.7+0.5));
+      tumbleAxis.push({x:Math.random()*Math.PI*2,y:Math.random()*Math.PI*2,z:Math.random()*Math.PI*2});
+    }
+    var BURST=7; var cur=0, prev=0, t=1.2, anim=false; var DUR=1.2; var clock=new THREE.Clock();
+    function ease(t){ return t<0.5?2*t*t:1-Math.pow(-2*t+2,2)/2; }
+    function go(n){ if(n===cur) return; prev=cur; cur=n; t=0; anim=true; }
+    var iv=setInterval(function(){ go((cur+1)%shapes.length); }, 2800);
+    function upd(dt){
+      if(anim){ t+=dt/DUR; if(t>=1.2) anim=false; }
+      for(var i=0;i<COUNT;i++){
+        var localT=Math.min(Math.max((t-delay[i])/(1-delay[i]*0.6),0),1);
+        var eased=ease(localT);
+        var from=shapes[prev][i], to=shapes[cur][i];
+        dummy.position.lerpVectors(from,to,eased);
+        var burst=Math.sin(localT*Math.PI)*BURST;
+        dummy.position.x+=burstDir[i].x*burst;
+        dummy.position.y+=burstDir[i].y*burst;
+        dummy.position.z+=burstDir[i].z*burst;
+        var tb=Math.sin(localT*Math.PI);
+        dummy.rotation.set(tumbleAxis[i].x*tb,tumbleAxis[i].y*tb,tumbleAxis[i].z*tb);
+        dummy.scale.setScalar(1); dummy.updateMatrix(); mesh.setMatrixAt(i,dummy.matrix);
+      }
+      mesh.instanceMatrix.needsUpdate=true;
+    }
+    function animate(){ requestAnimationFrame(animate); var dt=Math.min(clock.getDelta(),0.05); upd(dt); camera.lookAt(0,0,0); renderer.render(scene,camera); }
+    animate();
+    window.addEventListener('resize', function(){ var s=getSize(); W=s.W; H=s.H; camera.aspect=W/H; camera.updateProjectionMatrix(); renderer.setSize(W,H); });
+  // handle tab switch (banner hidden → 0 size)
+  var playTab=document.querySelector('[data-tab="playbook"]');
+  if(playTab) playTab.addEventListener('click', function(){ setTimeout(function(){ var s=getSize(); W=s.W; H=s.H; camera.aspect=W/H; camera.updateProjectionMatrix(); renderer.setSize(W,H); }, 100); });
+    }catch(e){ console.error('cube init failed', e); wrap.innerHTML='<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:10px"><div style="width:84px;height:42px;background:linear-gradient(135deg,#D4AF37,#F2D272);border-radius:4px;transform:perspective(200px) rotateX(12deg);box-shadow:0 4px 12px rgba(212,175,55,0.4)"></div><div style="display:flex;gap:8px"><div style="width:84px;height:42px;background:linear-gradient(135deg,#D4AF37,#F2D272);border-radius:4px;transform:perspective(200px) rotateX(12deg);box-shadow:0 4px 12px rgba(212,175,55,0.4)"></div><div style="width:84px;height:42px;background:linear-gradient(135deg,#D4AF37,#F2D272);border-radius:4px;transform:perspective(200px) rotateX(12deg);box-shadow:0 4px 12px rgba(212,175,55,0.4)"></div></div><div style="color:var(--gold);font-family:\'Cormorant Garamond\',serif;letter-spacing:2px;font-size:13px;margin-top:4px">XAU/USD PLAYBOOK</div></div>'; }
+  }
+  if(document.fonts && document.fonts.ready){ document.fonts.load('700 80px "DM Sans"').then(function(){return document.fonts.ready;}).then(initCube); } else setTimeout(initCube,400);
+})();
+</script>
+</body>
+</html>
