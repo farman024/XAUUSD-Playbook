@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <rect width="120" height="120" rx="24" fill="#080808"/>
+  <rect x="36" y="38" width="48" height="26" rx="5" fill="#C9A84C" stroke="#FDE68A" stroke-width="1.2"/>
+  <rect x="14" y="68" width="48" height="26" rx="5" fill="#C9A84C" stroke="#FDE68A" stroke-width="1.2"/>
+  <rect x="64" y="68" width="48" height="26" rx="5" fill="#C9A84C" stroke="#FDE68A" stroke-width="1.2"/>
+  <text x="60" y="22" text-anchor="middle" font-family="serif" font-size="11" font-weight="700" fill="#C9A84C" letter-spacing="3">XAU/USD</text>
+</svg>
