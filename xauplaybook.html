@@ -196,6 +196,115 @@ html[data-theme="light"] .date-input::-webkit-calendar-picker-indicator{filter:i
   .btn{width:100%;}
   .header-clock{min-width:auto;flex:1;}
 }
+
+/* Review copy: typography, stats and checklist only. The bullion banner is unchanged. */
+:root, html[data-theme="dark"] {
+  --preview-ink:#f1e8d7; --preview-muted:#bcb09b; --preview-surface:#211b14;
+  --preview-line:#4d3d28; --preview-gold:#e4c27c; --preview-accent:#cfaa62;
+}
+html[data-theme="light"] {
+  --preview-ink:#262013; --preview-muted:#5e5343; --preview-surface:#f7f0e4;
+  --preview-line:#d5c29f; --preview-gold:#76531b; --preview-accent:#8a6124;
+}
+#playbookCard .card-sub,#recordCard .card-sub,#recordCard .section-label{color:var(--preview-muted)}
+.pb-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--preview-surface);border:1px solid var(--preview-line);border-radius:9px;margin:0 0 24px}
+.pb-kpi{text-align:center;padding:11px 8px;min-width:0}
+.pb-kpi + .pb-kpi{border-left:1px solid var(--preview-line)}
+.pb-kpi-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.09em;color:var(--preview-muted);margin-bottom:5px}
+.pb-kpi-value{font-family:'DM Mono',monospace;font-size:1rem;font-weight:500;color:var(--preview-ink);overflow-wrap:anywhere}
+.pb-kpi-value.pb-empty{font-family:'DM Sans',sans-serif;font-size:.84rem}
+.pb-kpi-sub{font-size:.7rem;color:var(--preview-muted);margin-top:4px}
+.pb-kpi-value.pb-gain{color:var(--green-bright)}
+.pb-kpi-value.pb-loss{color:#f4897e}
+html[data-theme="light"] .pb-kpi-value.pb-gain{color:#176135}
+html[data-theme="light"] .pb-kpi-value.pb-loss{color:#a63227}
+#playbookCard .pblock{margin:0;padding:21px 0;border-top:1px solid var(--preview-line)}
+#playbookCard .pblock-head,#playbookCard .pblock-rule{gap:13px;align-items:center;margin:0 0 12px;padding:0;border:0}
+#playbookCard .pblock-num{color:var(--preview-gold);background:var(--preview-surface);border-color:var(--preview-line);flex:none;text-align:center;min-width:2.25rem}
+#playbookCard .pblock-label{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.34rem,3.4vw,1.75rem);font-weight:700;line-height:1.1;letter-spacing:0;text-transform:none;color:var(--preview-ink)}
+#playbookCard .pblock-sub{padding-left:2.95rem;margin:0}
+#playbookCard .pblock-item{padding:6px 0;font-size:.92rem;line-height:1.55}
+#playbookCard .pblock-item .bullet{background:var(--preview-accent);margin-top:.56em}
+#playbookCard .pb-entry{background:var(--preview-surface);border:1px solid var(--preview-line);border-radius:10px;overflow:hidden;margin:0 0 16px}
+#playbookCard .pb-entry-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.32rem;line-height:1.1;color:var(--preview-ink);padding:13px 14px 11px;margin:0}
+#playbookCard .pb-entry .pb-entry-row{align-items:center;padding:10px 14px;border-top:1px solid var(--preview-line);border-radius:0;color:var(--preview-ink)}
+#playbookCard .pb-entry-list{list-style:disc outside;margin:0;padding:0}
+#playbookCard .pb-entry .pb-entry-row{display:list-item;margin:0;padding:10px 14px 10px 3px;margin-left:30px}
+#playbookCard .pb-entry-row::marker{color:var(--preview-accent)}
+#recordCard .check-row{min-height:44px;padding:8px 10px}
+@media (max-width:540px){
+  .pb-kpi{padding:10px 5px}
+  .pb-kpi-label{font-size:.59rem;letter-spacing:.055em}
+  .pb-kpi-value{font-size:.85rem}
+  .pb-kpi-value.pb-empty,.pb-kpi-sub{font-size:.69rem}
+  #playbookCard .pblock-sub{padding-left:0}
+  #playbookCard .pblock{padding:18px 0}
+}
+
+
+
+/* Match the existing Execution Checklist pattern throughout the Playbook. */
+#playbookCard .pblock{border-top:0;padding:8px 0 0}
+#playbookCard .pb-entry + .pb-entry{margin-top:0}
+#playbookCard .pb-entry-list > .pb-entry-row:first-child{border-top:0}
+#playbookCard .pb-entry-title + .pb-entry-list > .pb-entry-row:first-child{border-top:1px solid var(--preview-line)}
+
+/* Daily Record review only. Keep the Playbook design and form behavior intact. */
+#recordCard .card-head-title{color:var(--preview-ink)}
+#recordCard .card-sub,#recordCard .date-row label{color:var(--preview-muted)!important}
+#recordCard .record-stage{
+  background:var(--preview-surface);
+  border:1px solid var(--preview-line);
+  border-radius:10px;
+  overflow:hidden;
+}
+#recordCard .record-stage .section-label{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:1.42rem;
+  font-weight:700;
+  color:var(--preview-ink);
+  margin:0;
+  padding:11px 14px;
+  letter-spacing:0;
+  line-height:1.2;
+  text-transform:none;
+}
+#recordCard .record-stage .section-label .ic{color:var(--preview-gold);flex:none}
+#recordCard .record-stage .check-group{margin-top:0}
+#recordCard .record-stage .check-row{
+  border-top:1px solid var(--preview-line);
+  border-radius:0;
+  padding:9px 14px;
+  min-height:44px;
+}
+#recordCard .record-stage .check-label{color:var(--preview-ink);line-height:1.4}
+#recordCard .record-stage .check-row input:checked + .check-label{color:var(--preview-muted)}
+#recordCard .record-stage .check-row:focus-within{outline:2px solid var(--preview-accent);outline-offset:-2px}
+#recordCard .notes-area::placeholder,#recordCard #recPnl::placeholder{color:var(--preview-muted);opacity:1}
+#recordCard .date-input{min-width:0}
+#recordCard .record-actions{align-items:center}
+#recordCard .record-actions #saveRecord{background:var(--gold-light);min-height:44px}
+#recordCard .record-actions #resetRecord{color:var(--preview-muted);border-color:var(--preview-line);min-height:44px}
+@media(max-width:768px){
+  #recordCard.active{padding-bottom:82px}
+  #recordCard.active .record-actions{
+    position:fixed;
+    z-index:80;
+    left:12px;
+    right:12px;
+    bottom:max(10px,env(safe-area-inset-bottom));
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:8px;
+    padding:8px;
+    border:1px solid var(--preview-line);
+    border-radius:11px;
+    background:var(--bg3);
+    box-shadow:0 8px 28px #0005;
+  }
+  #recordCard .record-actions #resetRecord{padding:8px 10px}
+}
+
 </style>
 </head>
 <body>
@@ -277,7 +386,7 @@ html[data-theme="light"] .date-input::-webkit-calendar-picker-indicator{filter:i
       <input type="date" id="recDate" class="date-input">
     </div>
 
-    <div class="form-section">
+    <div class="form-section record-stage">
       <div class="section-label">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></span>
         Before Entry
@@ -285,7 +394,7 @@ html[data-theme="light"] .date-input::-webkit-calendar-picker-indicator{filter:i
       <div class="check-group" id="beforeGroup"></div>
     </div>
 
-    <div class="form-section">
+    <div class="form-section record-stage">
       <div class="section-label">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2l9 5-9 5-9-5z"/><path d="M21 12v6M3 12v6M12 22v-4"/></svg></span>
         After Entry
@@ -322,7 +431,7 @@ html[data-theme="light"] .date-input::-webkit-calendar-picker-indicator{filter:i
       </div>
     </div>
 
-    <div class="btn-row">
+    <div class="btn-row record-actions">
       <button class="btn" id="saveRecord">Save Record</button>
       <button class="btn btn-secondary" id="resetRecord">Reset</button>
     </div>
@@ -575,43 +684,50 @@ html[data-theme="light"] .date-input::-webkit-calendar-picker-indicator{filter:i
       }
       curStreak=cur2;
     }
-    var html='<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px">';
-    html+='<div class="kpi-card" style="background:var(--bg4);border:1px solid var(--border-dim);border-radius:8px;padding:12px;text-align:center"><div style="font-size:0.7rem;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase">Avg Compliance</div><div style="font-family:\'DM Mono\',monospace;font-size:18px;color:var(--gold);margin-top:4px">'+avgH+'%</div></div>';
-    html+='<div class="kpi-card" style="background:var(--bg4);border:1px solid var(--border-dim);border-radius:8px;padding:12px;text-align:center"><div style="font-size:0.7rem;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase">Records</div><div style="font-family:\'DM Mono\',monospace;font-size:18px;color:var(--gold);margin-top:4px">'+recsAll.length+'</div></div>';
-    html+='<div class="kpi-card" style="background:var(--bg4);border:1px solid var(--border-dim);border-radius:8px;padding:12px;text-align:center"><div style="font-size:0.7rem;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase">Best Streak</div><div style="font-family:\'DM Mono\',monospace;font-size:18px;color:var(--gold);margin-top:4px">'+bestStreak+'d</div><div style="font-size:0.7rem;color:var(--text-muted)">cur '+curStreak+'d</div></div>';
-    html+='<div class="kpi-card" style="background:var(--bg4);border:1px solid var(--border-dim);border-radius:8px;padding:12px;text-align:center"><div style="font-size:0.7rem;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase">Last P&L</div><div style="font-family:\'DM Mono\',monospace;font-size:18px;color:'+(lastPnl==null?'var(--text-dim)':(lastPnl>=0?'var(--green)':'var(--red)'))+';margin-top:4px">'+(lastPnl==null?'—':(lastPnl>=0?'+':'')+Number(lastPnl).toFixed(2))+'</div></div>';
-    html+='</div>';
+    var pnlClass = lastPnl == null ? '' : (lastPnl >= 0 ? ' pb-gain' : ' pb-loss');
+    var pnlText = lastPnl == null ? '—' : (lastPnl >= 0 ? '+' : '') + '$' + Math.abs(lastPnl).toFixed(2);
+    if (lastPnl != null && lastPnl < 0) pnlText = '−' + pnlText;
+    var html = '<div class="pb-strip" aria-label="Session statistics">';
+    function kpi(label, value, cls, detail){
+      return '<div class="pb-kpi"><div class="pb-kpi-label">'+label+'</div><div class="pb-kpi-value'+(cls||'')+'">'+value+'</div>'+(detail?'<div class="pb-kpi-sub">'+detail+'</div>':'')+'</div>';
+    }
+    html += kpi('Adherence', recsAll.length ? avgH+'%' : 'No sessions', recsAll.length?'':' pb-empty');
+    html += kpi('Sessions', recsAll.length);
+    html += kpi('Best streak', recsAll.length ? bestStreak+'d' : '—', '', recsAll.length?'Current '+curStreak+'d':'');
+    html += kpi('Last P&L', pnlText, pnlClass);
+    html += '</div>';
     // edge chart in playbook
     html+='<div id="playbookEdgeWrap" class="edge-wrap" style="margin-bottom:18px;padding:14px;background:var(--bg4);border:1px solid var(--border-dim);border-radius:8px;display:none"><div style="font-size:0.78rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px">Edge — Compliance vs P&L (30 days)</div><div style="height:120px;position:relative"><canvas id="playbookEdgeChart" height="120" style="width:100%;height:120px;display:block"></canvas></div><div style="font-size:0.7rem;color:var(--text-muted);margin-top:6px;display:flex;gap:12px"><span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:2px;background:var(--gold);display:inline-block"></span> Compliance %</span><span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:2px;background:var(--green);display:inline-block"></span> P&L $</span></div></div>';
     // 01
-    html+='<div class="pblock"><div class="pblock-head"><span class="pblock-num">01</span><span class="pblock-label">'+escapeHtml(playbookData["01"].title)+'</span></div><div class="pblock-sub">';
-    playbookData["01"].items.forEach(function(txt){ html+='<div class="pblock-item"><span class="bullet"></span><span class="content">'+escapeHtml(txt)+'</span></div>'; });
-    html+='</div></div>';
+    html+='<div class="pblock"><div class="pblock-head"><span class="pblock-num">01</span><span class="pblock-label">'+escapeHtml(playbookData["01"].title)+'</span></div><div class="pblock-sub"><div class="pb-entry"><ul class="pb-entry-list">';
+    playbookData["01"].items.forEach(function(txt){ html+='<li class="pblock-item pb-entry-row"><span class="content">'+escapeHtml(txt)+'</span></li>'; });
+    html+='</ul></div></div></div>';
     // 02
-    html+='<div class="pblock"><div class="pblock-rule"><span class="pblock-num">02</span><span class="pblock-label">'+escapeHtml(playbookData["02"].title)+'</span></div><div class="pblock-sub">';
+    html+='<div class="pblock"><div class="pblock-rule"><span class="pblock-num">02</span><span class="pblock-label">'+escapeHtml(playbookData["02"].title)+'</span></div><div class="pblock-sub"><div class="pb-entry"><ul class="pb-entry-list">';
     playbookData["02"].items.forEach(function(txt){
       var parts=txt.split('|');
-      html+='<div class="pblock-item"><span class="bullet"></span><span class="content">';
+      html+='<li class="pblock-item pb-entry-row"><span class="content">';
       if(parts.length===1){ html+=escapeHtml(parts[0]); }
       else { html+='<strong>'+escapeHtml(parts[0])+'</strong><br>'; for(var i=1;i<parts.length;i++) html+=escapeHtml(parts[i])+(i<parts.length-1?'<br>':''); }
-      html+='</span></div>';
+      html+='</span></li>';
     });
-    html+='</div></div>';
+    html+='</ul></div></div></div>';
     // 03
     html+='<div class="pblock"><div class="pblock-head"><span class="pblock-num">03</span><span class="pblock-label">'+escapeHtml(playbookData["03"].title)+'</span></div><div class="pblock-sub">';
-    html+='<div class="pblock-item subhead"><span class="arrow">▸</span> <strong>Before entry:</strong></div>';
-    playbookData["03"].before.forEach(function(txt){ html+='<div class="pblock-item"><span class="bullet"></span><span class="content">'+escapeHtml(txt)+'</span></div>'; });
-    html+='<div class="pblock-item subhead" style="margin-top:8px;"><span class="arrow">▸</span> <strong>After entry:</strong></div>';
-    playbookData["03"].after.forEach(function(txt){ html+='<div class="pblock-item"><span class="bullet"></span><span class="content">'+escapeHtml(txt)+'</span></div>'; });
-    html+='</div></div>';
+    html+='<div class="pb-entry"><h3 class="pb-entry-title">Before Entry</h3><ul class="pb-entry-list">';
+    playbookData["03"].before.forEach(function(txt){ html+='<li class="pblock-item pb-entry-row"><span class="content">'+escapeHtml(txt)+'</span></li>'; });
+    html+='</ul></div>';
+    html+='<div class="pb-entry"><h3 class="pb-entry-title">After Entry</h3><ul class="pb-entry-list">';
+    playbookData["03"].after.forEach(function(txt){ html+='<li class="pblock-item pb-entry-row"><span class="content">'+escapeHtml(txt)+'</span></li>'; });
+    html+='</ul></div></div></div>';
     // 04
-    html+='<div class="pblock"><div class="pblock-head"><span class="pblock-num">04</span><span class="pblock-label">'+escapeHtml(playbookData["04"].title)+'</span></div><div class="pblock-sub">';
-    playbookData["04"].items.forEach(function(txt){ html+='<div class="pblock-item"><span class="bullet"></span><span class="content">'+escapeHtml(txt)+'</span></div>'; });
-    html+='</div></div>';
+    html+='<div class="pblock"><div class="pblock-head"><span class="pblock-num">04</span><span class="pblock-label">'+escapeHtml(playbookData["04"].title)+'</span></div><div class="pblock-sub"><div class="pb-entry"><ul class="pb-entry-list">';
+    playbookData["04"].items.forEach(function(txt){ html+='<li class="pblock-item pb-entry-row"><span class="content">'+escapeHtml(txt)+'</span></li>'; });
+    html+='</ul></div></div></div>';
     // 05
-    html+='<div class="pblock"><div class="pblock-head"><span class="pblock-num">05</span><span class="pblock-label">'+escapeHtml(playbookData["05"].title)+'</span></div><div class="pblock-sub">';
-    playbookData["05"].items.forEach(function(txt){ html+='<div class="pblock-item"><span class="bullet"></span><span class="content">'+escapeHtml(txt)+'</span></div>'; });
-    html+='</div></div>';
+    html+='<div class="pblock"><div class="pblock-head"><span class="pblock-num">05</span><span class="pblock-label">'+escapeHtml(playbookData["05"].title)+'</span></div><div class="pblock-sub"><div class="pb-entry"><ul class="pb-entry-list">';
+    playbookData["05"].items.forEach(function(txt){ html+='<li class="pblock-item pb-entry-row"><span class="content">'+escapeHtml(txt)+'</span></li>'; });
+    html+='</ul></div></div></div>';
     html+='<div class="pblock-note">Keep this next to your screen. Read it before you click anything.</div>';
     c.innerHTML=html;
     // draw playbook edge chart
