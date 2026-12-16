@@ -539,6 +539,13 @@ html[data-theme="light"] .date-input::-webkit-calendar-picker-indicator{filter:i
   function loadPlaybook(){ try{ var d=JSON.parse(localStorage.getItem('xau_playbook_content')||'null'); return d&&typeof d==='object'? d : JSON.parse(JSON.stringify(DEFAULT_PLAYBOOK)); }catch{ return JSON.parse(JSON.stringify(DEFAULT_PLAYBOOK)); } }
   function savePlaybook(data){ try{ localStorage.setItem('xau_playbook_content', JSON.stringify(data)); }catch{} }
   var playbookData = loadPlaybook();
+  function countChecked(rec){
+    var c=0, i;
+    if(!rec || !rec.checklist) return 0;
+    for(i=0;i<beforeItems.length;i++) if(rec.checklist['before_'+i]) c++;
+    for(i=0;i<afterItems.length;i++) if(rec.checklist['after_'+i]) c++;
+    return c;
+  }
   function renderPlaybook(){
     var c=document.getElementById('playbookContainer'); if(!c) return;
     // hero KPIs from records
@@ -546,7 +553,7 @@ html[data-theme="light"] .date-input::-webkit-calendar-picker-indicator{filter:i
     var totalItemsH=playbookData["03"].before.length+playbookData["03"].after.length;
     var avgH=0, bestStreak=0, curStreak=0, lastPnl=null;
     if(recsAll.length){
-      var sum=0; recsAll.forEach(function(r){ var cc=0; Object.keys(r.checklist).forEach(function(k){ if(r.checklist[k]) cc++; }); sum+=cc/totalItemsH; });
+      var sum=0; recsAll.forEach(function(r){ sum+=countChecked(r)/totalItemsH; });
       avgH=Math.round((sum/recsAll.length)*100);
       // last P&L = most recent date with pnl
       var sortedByDate=recsAll.slice().sort(function(a,b){ return b.date.localeCompare(a.date); });
@@ -631,7 +638,7 @@ html[data-theme="light"] .date-input::-webkit-calendar-picker-indicator{filter:i
         var d=new Date(); d.setDate(d.getDate()-i);
         var key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
         var rec=recsAll.find(function(r){return r.date===key});
-        if(rec){ var cc=0; Object.keys(rec.checklist).forEach(function(k){ if(rec.checklist[k]) cc++; }); comp.push(Math.round(cc/totalItemsH*100)); pnls.push(rec.pnl!=null?Number(rec.pnl):null); } else { comp.push(null); pnls.push(null); }
+        if(rec){ comp.push(Math.round(countChecked(rec)/totalItemsH*100)); pnls.push(rec.pnl!=null?Number(rec.pnl):null); } else { comp.push(null); pnls.push(null); }
         labels.push(key.slice(5));
       }
       var pnlVals=pnls.filter(function(v){return v!==null});
@@ -664,7 +671,7 @@ html[data-theme="light"] .date-input::-webkit-calendar-picker-indicator{filter:i
     var el=document.getElementById('tickerInner'); if(!el) return;
     var recs=(function(){ try{ return JSON.parse(localStorage.getItem('xau_playbook_records')||'[]'); }catch{return []} })();
     var total=beforeItems.length+afterItems.length;
-    var avg=0; if(recs.length){ var s=0; recs.forEach(function(r){ var c=0; Object.keys(r.checklist).forEach(function(k){ if(r.checklist[k]) c++; }); s+=c/total; }); avg=Math.round(s/recs.length*100); }
+    var avg=0; if(recs.length){ var s=0; recs.forEach(function(r){ s+=countChecked(r)/total; }); avg=Math.round(s/recs.length*100); }
     var lastPnl=null; if(recs.length){ var sorted=recs.slice().sort(function(a,b){return b.date.localeCompare(a.date)}); for(var i=0;i<sorted.length;i++) if(sorted[i].pnl!=null){ lastPnl=sorted[i].pnl; break; } }
     var parts=[
       '<b>PLAYBOOK</b> <span style="color:var(--gold)">'+avg+'% AVG</span>',
@@ -771,6 +778,9 @@ html[data-theme="light"] .date-input::-webkit-calendar-picker-indicator{filter:i
       var eIdx = -1;
       for(var k=0;k<records.length;k++){ if(records[k].id===editingId){ eIdx=k; break; } }
       if(eIdx!==-1){
+        var dupIdx = -1;
+        for(var d=0;d<records.length;d++){ if(d!==eIdx && records[d].date===date){ dupIdx=d; break; } }
+        if(dupIdx!==-1){ showToast('A record already exists for ' + formatDate(date) + '. Pick another date.', 'error'); return; }
         records[eIdx].date = date;
         records[eIdx].checklist = checklist;
         records[eIdx].notes = recNotes.value.trim();
@@ -779,8 +789,6 @@ html[data-theme="light"] .date-input::-webkit-calendar-picker-indicator{filter:i
         else if(recImageData===null && recImagePreview.style.display==='none') delete records[eIdx].image;
         records[eIdx].savedAt = new Date().toISOString();
       }
-      editingId=null;
-      saveBtn.textContent='Save Record';
     } else {
       var record = {
         id: Date.now().toString(),
@@ -803,7 +811,12 @@ html[data-theme="light"] .date-input::-webkit-calendar-picker-indicator{filter:i
     records.sort(function(a, b){
       return b.date.localeCompare(a.date) || b.savedAt.localeCompare(a.savedAt);
     });
-    localStorage.setItem('xau_playbook_records', JSON.stringify(records));
+    try {
+      localStorage.setItem('xau_playbook_records', JSON.stringify(records));
+    } catch(err) {
+      showToast('Storage is full. Export JSON, then delete old records or screenshots.', 'error');
+      return;
+    }
 
     // Reset form
     recNotes.value = '';
@@ -872,7 +885,7 @@ html[data-theme="light"] .date-input::-webkit-calendar-picker-indicator{filter:i
       if(!recordsAll.length){ bar.style.display='none'; return; }
       bar.style.display='block';
       var totalItems=beforeItems.length+afterItems.length;
-      var avg=0; recordsAll.forEach(function(r){ var c=0; Object.keys(r.checklist).forEach(function(k){ if(r.checklist[k]) c++; }); avg+=c/totalItems; });
+      var avg=0; recordsAll.forEach(function(r){ avg+=countChecked(r)/totalItems; });
       avg=recordsAll.length? Math.round((avg/recordsAll.length)*100) : 0;
       document.getElementById('statsAvg').textContent=avg+'%';
       document.getElementById('statsCount').textContent=recordsAll.length+' records';
@@ -884,7 +897,7 @@ html[data-theme="light"] .date-input::-webkit-calendar-picker-indicator{filter:i
           var d=new Date(); d.setDate(d.getDate()-i);
           var key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
           var rec=recordsAll.find(function(r){return r.date===key});
-          if(rec){ var cc=0; Object.keys(rec.checklist).forEach(function(k){ if(rec.checklist[k]) cc++; }); vals.push(Math.round(cc/totalItems*100)); } else vals.push(null);
+          if(rec){ vals.push(Math.round(countChecked(rec)/totalItems*100)); } else vals.push(null);
         }
         var w=svg.clientWidth||300, h=32, pad=2;
         var pts=vals.map(function(v,i){
@@ -906,7 +919,7 @@ html[data-theme="light"] .date-input::-webkit-calendar-picker-indicator{filter:i
 
     if(filter && filter !== 'all'){
       var cutoff = new Date();
-      cutoff.setDate(cutoff.getDate() - parseInt(filter, 10));
+              cutoff.setDate(cutoff.getDate() - (parseInt(filter, 10) - 1));
       var cutoffStr = cutoff.getFullYear() + '-' +
         String(cutoff.getMonth() + 1).padStart(2, '0') + '-' +
         String(cutoff.getDate()).padStart(2, '0');
@@ -945,8 +958,7 @@ html[data-theme="light"] .date-input::-webkit-calendar-picker-indicator{filter:i
           var key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
           var rec=records.find(function(r){return r.date===key});
           if(rec){
-            var cc=0; Object.keys(rec.checklist).forEach(function(k){ if(rec.checklist[k]) cc++; });
-            comp.push(Math.round(cc/totalItems*100));
+            comp.push(Math.round(countChecked(rec)/totalItems*100));
             pnls.push(rec.pnl!=null ? Number(rec.pnl) : null);
           } else { comp.push(null); pnls.push(null); }
           labels.push(key.slice(5));
@@ -985,10 +997,7 @@ html[data-theme="light"] .date-input::-webkit-calendar-picker-indicator{filter:i
     records.forEach(function(record){
       if(!record.id) record.id = record.savedAt || Date.now().toString();
       var totalItems = beforeItems.length + afterItems.length;
-      var checkedCount = 0;
-      Object.keys(record.checklist).forEach(function(key){
-        if(record.checklist[key]) checkedCount++;
-      });
+      var checkedCount = countChecked(record);
       var summary = checkedCount + '/' + totalItems + ' followed';
 
       var notesPreview = '';
@@ -1030,8 +1039,7 @@ html[data-theme="light"] .date-input::-webkit-calendar-picker-indicator{filter:i
         var record = records.find(function(r){ return r.id === id; });
         if(record){
           var totalItems = beforeItems.length + afterItems.length;
-          var checkedCount = 0;
-          Object.keys(record.checklist).forEach(function(k){ if(record.checklist[k]) checkedCount++; });
+          var checkedCount = countChecked(record);
           var sum = checkedCount + '/' + totalItems + ' followed';
           var html = '<div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:12px">'+formatDate(record.date)+' · '+sum+'</div>';
           if(record.pnl!=null) html+='<div style="margin-bottom:8px;font-size:0.82rem;color:'+(record.pnl>=0?'var(--green)':'var(--red)')+'">P&L: '+(record.pnl>=0?'+':'')+Number(record.pnl).toFixed(2)+'</div>';
@@ -1096,7 +1104,10 @@ html[data-theme="light"] .date-input::-webkit-calendar-picker-indicator{filter:i
   window.exportCSV = function(){
     var records = JSON.parse(localStorage.getItem('xau_playbook_records') || '[]');
     if(!records.length) return showToast('No records to export', 'error');
-    var header=['date','before_0','before_1','before_2','before_3','after_0','after_1','after_2','after_3','after_4','pnl','notes','savedAt'];
+    var header=['date'];
+    beforeItems.forEach(function(_,i){ header.push('before_'+i); });
+    afterItems.forEach(function(_,i){ header.push('after_'+i); });
+    header.push('pnl','notes','savedAt');
     var rows=[header.join(',')];
     records.forEach(function(r){
       var vals=[r.date];
@@ -1115,8 +1126,7 @@ html[data-theme="light"] .date-input::-webkit-calendar-picker-indicator{filter:i
     if(!records.length) return showToast('No records to export', 'error');
     var w=window.open('','_blank');
     var rows=records.map(function(r){
-      var total=beforeItems.length+afterItems.length, cnt=0;
-      Object.keys(r.checklist).forEach(function(k){ if(r.checklist[k]) cnt++; });
+      var total=beforeItems.length+afterItems.length, cnt=countChecked(r);
       var pnl = r.pnl!=null ? (r.pnl>=0?'+':'')+Number(r.pnl).toFixed(2) : '—';
       var img = r.image ? '<img src="'+r.image+'" style="max-width:120px;max-height:80px;border:1px solid #ccc;border-radius:4px">' : '—';
       return '<tr><td>'+r.date+'</td><td>'+cnt+'/'+total+'</td><td>'+pnl+'</td><td>'+escapeHtml(r.notes||'')+'</td><td>'+img+'</td><td>'+(r.savedAt||'').slice(0,10)+'</td></tr>';
@@ -1125,41 +1135,93 @@ html[data-theme="light"] .date-input::-webkit-calendar-picker-indicator{filter:i
     w.document.close();
     showToast('PDF opened — print to save');
   };
+  function parseCSV(text){
+    text=text.replace(/^\ufeff/,'');
+    var rows=[], row=[], cur='', inQ=false;
+    for(var i=0;i<text.length;i++){
+      var ch=text[i];
+      if(inQ){
+        if(ch==='"'){ if(text[i+1]==='"'){ cur+='"'; i++; } else inQ=false; }
+        else cur+=ch;
+      } else {
+        if(ch==='"') inQ=true;
+        else if(ch===','){ row.push(cur); cur=''; }
+        else if(ch==='\n' || ch==='\r'){
+          if(ch==='\r' && text[i+1]==='\n') i++;
+          row.push(cur); cur='';
+          if(row.length>1 || row[0]!=='') rows.push(row);
+          row=[];
+        } else cur+=ch;
+      }
+    }
+    if(cur!=='' || row.length){ row.push(cur); if(row.length>1 || row[0]!=='') rows.push(row); }
+    return rows;
+  }
+  function mergeRecords(incoming){
+    var existing=JSON.parse(localStorage.getItem('xau_playbook_records')||'[]');
+    var added=0, updated=0;
+    incoming.forEach(function(nr, n){
+      nr.date=String(nr.date||'').trim();
+      if(!nr.date) return;
+      if(!nr.checklist || typeof nr.checklist!=='object') nr.checklist={};
+      if(!nr.savedAt) nr.savedAt=new Date().toISOString();
+      var idx=-1; for(var k=0;k<existing.length;k++) if(existing[k].date===nr.date){ idx=k; break; }
+      if(idx!==-1){
+        if(!nr.id) nr.id=existing[idx].id||Date.now().toString();
+        if(!nr.image && existing[idx].image) nr.image=existing[idx].image;
+        existing[idx]=nr; updated++;
+      } else {
+        if(!nr.id) nr.id=Date.now().toString()+'_'+n;
+        existing.push(nr); added++;
+      }
+    });
+    if(added+updated===0) throw new Error('no valid records');
+    existing.sort(function(a,b){ return b.date.localeCompare(a.date)||(b.savedAt||'').localeCompare(a.savedAt||''); });
+    localStorage.setItem('xau_playbook_records', JSON.stringify(existing));
+    return {added:added, updated:updated};
+  }
   document.getElementById('importData').addEventListener('change', function(e){
     var f=e.target.files[0]; if(!f) return;
     if(f.name.endsWith('.json')){
       var r=new FileReader(); r.onload=function(ev){
-        try{ var data=JSON.parse(ev.target.result); if(!Array.isArray(data)) throw 'invalid'; localStorage.setItem('xau_playbook_records', JSON.stringify(data)); renderHistory(currentFilter); showToast(data.length+' records imported'); }catch{ showToast('Invalid JSON', 'error'); }
+        try{
+          var data=JSON.parse(ev.target.result);
+          if(!Array.isArray(data)) throw new Error('invalid');
+          var res;
+          try{ res=mergeRecords(data); }
+          catch(err){ if(err && err.name==='QuotaExceededError'){ showToast('Storage is full. Import needs more space.', 'error'); return; } throw err; }
+          renderHistory(currentFilter);
+          showToast(res.added+' added, '+res.updated+' updated');
+        }catch(err){ showToast('Invalid JSON', 'error'); }
       }; r.readAsText(f);
     } else {
       var r=new FileReader(); r.onload=function(ev){
         try{
-          var lines=ev.target.result.split('\n').map(function(l){return l.trim()}).filter(Boolean);
-          if(lines.length<2) throw 'empty';
-          var count=0, recs=[];
-          for(var i=1;i<lines.length;i++){
-            var cols=lines[i].split(',');
-            var date=(cols[0]||'').replace(/"/g,'').trim();
+          var rows=parseCSV(ev.target.result);
+          if(rows.length<2) throw new Error('empty');
+          var head=rows[0].map(function(h){ return String(h||'').trim().toLowerCase(); });
+          var colDate=head.indexOf('date'); if(colDate===-1) colDate=0;
+          var colPnl=head.indexOf('pnl'), colNotes=head.indexOf('notes'), colSaved=head.indexOf('savedat');
+          var recs=[];
+          for(var i=1;i<rows.length;i++){
+            var cols=rows[i];
+            if(!cols || !cols.length) continue;
+            var date=(cols[colDate]||'').trim();
             if(!date) continue;
             var checklist={};
-            beforeItems.forEach(function(_,j){ checklist['before_'+j]=cols[1+j]==='1'; });
-            afterItems.forEach(function(_,j){ checklist['after_'+j]=cols[1+beforeItems.length+j]==='1'; });
-            var pnlIdx=1+beforeItems.length+afterItems.length;
-            var hasPnl = cols.length>12;
-            var pnlVal = hasPnl && cols[pnlIdx] ? parseFloat(cols[pnlIdx]) : null;
-            if(isNaN(pnlVal)) pnlVal=null;
-            var notesIdx = hasPnl ? pnlIdx+1 : pnlIdx;
-            var savedIdx = notesIdx+1;
-            var notes=(cols[notesIdx]||'').replace(/^"|"$/g,'').replace(/""/g,'"');
-            var savedAt=cols[savedIdx]||new Date().toISOString();
-            recs.push({id:Date.now().toString()+(count++), date:date, checklist:checklist, notes:notes, pnl:pnlVal, savedAt:savedAt});
+            beforeItems.forEach(function(_,j){ var ci=head.indexOf('before_'+j); checklist['before_'+j]= ci!==-1 ? ((cols[ci]||'').trim()==='1') : ((cols[1+j]||'').trim()==='1'); });
+            afterItems.forEach(function(_,j){ var ci=head.indexOf('after_'+j); checklist['after_'+j]= ci!==-1 ? ((cols[ci]||'').trim()==='1') : ((cols[1+beforeItems.length+j]||'').trim()==='1'); });
+            var pnlVal=null;
+            if(colPnl!==-1 && cols[colPnl] && cols[colPnl].trim()!==''){ var p=parseFloat(cols[colPnl].trim()); if(!isNaN(p)) pnlVal=p; }
+            var notes= colNotes!==-1 ? (cols[colNotes]||'') : '';
+            var savedAt= (colSaved!==-1 && cols[colSaved] && cols[colSaved].trim()) ? cols[colSaved].trim() : new Date().toISOString();
+            recs.push({id:Date.now().toString()+'_'+i, date:date, checklist:checklist, notes:notes, pnl:pnlVal, savedAt:savedAt});
           }
-          if(!recs.length) throw 'no valid rows';
-          var existing=JSON.parse(localStorage.getItem('xau_playbook_records')||'[]');
-          recs.forEach(function(nr){ var idx=-1; for(var k=0;k<existing.length;k++) if(existing[k].date===nr.date) idx=k; if(idx!==-1) existing[idx]=nr; else existing.push(nr); });
-          existing.sort(function(a,b){ return b.date.localeCompare(a.date)||b.savedAt.localeCompare(a.savedAt); });
-          localStorage.setItem('xau_playbook_records', JSON.stringify(existing));
-          renderHistory(currentFilter); showToast(count+' CSV records imported');
+          var res;
+          try{ res=mergeRecords(recs); }
+          catch(err){ if(err && err.name==='QuotaExceededError'){ showToast('Storage is full. Import needs more space.', 'error'); return; } throw err; }
+          renderHistory(currentFilter);
+          showToast(res.added+' added, '+res.updated+' updated');
         }catch(err){ showToast('CSV import failed: '+(err.message||err), 'error'); }
       }; r.readAsText(f);
     }
