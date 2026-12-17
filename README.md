@@ -108,6 +108,6 @@ Keep it single-file, dark luxury, and no external deps unless needed.
 
 ## License
 
-MIT — see `LICENSE`. Built for Falcon’s Hunt · Farman J · AI Generalist
+This project is licensed under the [MIT License](LICENSE). Built for Falcon’s Hunt · Farman J · AI Generalist.
 
 *Read it before you click anything.*

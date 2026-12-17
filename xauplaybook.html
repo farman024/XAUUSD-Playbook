@@ -196,6 +196,115 @@ html[data-theme="light"] .date-input::-webkit-calendar-picker-indicator{filter:i
   .btn{width:100%;}
   .header-clock{min-width:auto;flex:1;}
 }
+
+/* Review copy: typography, stats and checklist only. The bullion banner is unchanged. */
+:root, html[data-theme="dark"] {
+  --preview-ink:#f1e8d7; --preview-muted:#bcb09b; --preview-surface:#211b14;
+  --preview-line:#4d3d28; --preview-gold:#e4c27c; --preview-accent:#cfaa62;
+}
+html[data-theme="light"] {
+  --preview-ink:#262013; --preview-muted:#5e5343; --preview-surface:#f7f0e4;
+  --preview-line:#d5c29f; --preview-gold:#76531b; --preview-accent:#8a6124;
+}
+#playbookCard .card-sub,#recordCard .card-sub,#recordCard .section-label{color:var(--preview-muted)}
+.pb-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--preview-surface);border:1px solid var(--preview-line);border-radius:9px;margin:0 0 24px}
+.pb-kpi{text-align:center;padding:11px 8px;min-width:0}
+.pb-kpi + .pb-kpi{border-left:1px solid var(--preview-line)}
+.pb-kpi-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.09em;color:var(--preview-muted);margin-bottom:5px}
+.pb-kpi-value{font-family:'DM Mono',monospace;font-size:1rem;font-weight:500;color:var(--preview-ink);overflow-wrap:anywhere}
+.pb-kpi-value.pb-empty{font-family:'DM Sans',sans-serif;font-size:.84rem}
+.pb-kpi-sub{font-size:.7rem;color:var(--preview-muted);margin-top:4px}
+.pb-kpi-value.pb-gain{color:var(--green-bright)}
+.pb-kpi-value.pb-loss{color:#f4897e}
+html[data-theme="light"] .pb-kpi-value.pb-gain{color:#176135}
+html[data-theme="light"] .pb-kpi-value.pb-loss{color:#a63227}
+#playbookCard .pblock{margin:0;padding:21px 0;border-top:1px solid var(--preview-line)}
+#playbookCard .pblock-head,#playbookCard .pblock-rule{gap:13px;align-items:center;margin:0 0 12px;padding:0;border:0}
+#playbookCard .pblock-num{color:var(--preview-gold);background:var(--preview-surface);border-color:var(--preview-line);flex:none;text-align:center;min-width:2.25rem}
+#playbookCard .pblock-label{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.34rem,3.4vw,1.75rem);font-weight:700;line-height:1.1;letter-spacing:0;text-transform:none;color:var(--preview-ink)}
+#playbookCard .pblock-sub{padding-left:2.95rem;margin:0}
+#playbookCard .pblock-item{padding:6px 0;font-size:.92rem;line-height:1.55}
+#playbookCard .pblock-item .bullet{background:var(--preview-accent);margin-top:.56em}
+#playbookCard .pb-entry{background:var(--preview-surface);border:1px solid var(--preview-line);border-radius:10px;overflow:hidden;margin:0 0 16px}
+#playbookCard .pb-entry-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.32rem;line-height:1.1;color:var(--preview-ink);padding:13px 14px 11px;margin:0}
+#playbookCard .pb-entry .pb-entry-row{align-items:center;padding:10px 14px;border-top:1px solid var(--preview-line);border-radius:0;color:var(--preview-ink)}
+#playbookCard .pb-entry-list{list-style:disc outside;margin:0;padding:0}
+#playbookCard .pb-entry .pb-entry-row{display:list-item;margin:0;padding:10px 14px 10px 3px;margin-left:30px}
+#playbookCard .pb-entry-row::marker{color:var(--preview-accent)}
+#recordCard .check-row{min-height:44px;padding:8px 10px}
+@media (max-width:540px){
+  .pb-kpi{padding:10px 5px}
+  .pb-kpi-label{font-size:.59rem;letter-spacing:.055em}
+  .pb-kpi-value{font-size:.85rem}
+  .pb-kpi-value.pb-empty,.pb-kpi-sub{font-size:.69rem}
+  #playbookCard .pblock-sub{padding-left:0}
+  #playbookCard .pblock{padding:18px 0}
+}
+
+
+
+/* Match the existing Execution Checklist pattern throughout the Playbook. */
+#playbookCard .pblock{border-top:0;padding:8px 0 0}
+#playbookCard .pb-entry + .pb-entry{margin-top:0}
+#playbookCard .pb-entry-list > .pb-entry-row:first-child{border-top:0}
+#playbookCard .pb-entry-title + .pb-entry-list > .pb-entry-row:first-child{border-top:1px solid var(--preview-line)}
+
+/* Daily Record review only. Keep the Playbook design and form behavior intact. */
+#recordCard .card-head-title{color:var(--preview-ink)}
+#recordCard .card-sub,#recordCard .date-row label{color:var(--preview-muted)!important}
+#recordCard .record-stage{
+  background:var(--preview-surface);
+  border:1px solid var(--preview-line);
+  border-radius:10px;
+  overflow:hidden;
+}
+#recordCard .record-stage .section-label{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:1.42rem;
+  font-weight:700;
+  color:var(--preview-ink);
+  margin:0;
+  padding:11px 14px;
+  letter-spacing:0;
+  line-height:1.2;
+  text-transform:none;
+}
+#recordCard .record-stage .section-label .ic{color:var(--preview-gold);flex:none}
+#recordCard .record-stage .check-group{margin-top:0}
+#recordCard .record-stage .check-row{
+  border-top:1px solid var(--preview-line);
+  border-radius:0;
+  padding:9px 14px;
+  min-height:44px;
+}
+#recordCard .record-stage .check-label{color:var(--preview-ink);line-height:1.4}
+#recordCard .record-stage .check-row input:checked + .check-label{color:var(--preview-muted)}
+#recordCard .record-stage .check-row:focus-within{outline:2px solid var(--preview-accent);outline-offset:-2px}
+#recordCard .notes-area::placeholder,#recordCard #recPnl::placeholder{color:var(--preview-muted);opacity:1}
+#recordCard .date-input{min-width:0}
+#recordCard .record-actions{align-items:center}
+#recordCard .record-actions #saveRecord{background:var(--gold-light);min-height:44px}
+#recordCard .record-actions #resetRecord{color:var(--preview-muted);border-color:var(--preview-line);min-height:44px}
+@media(max-width:768px){
+  #recordCard.active{padding-bottom:82px}
+  #recordCard.active .record-actions{
+    position:fixed;
+    z-index:80;
+    left:12px;
+    right:12px;
+    bottom:max(10px,env(safe-area-inset-bottom));
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:8px;
+    padding:8px;
+    border:1px solid var(--preview-line);
+    border-radius:11px;
+    background:var(--bg3);
+    box-shadow:0 8px 28px #0005;
+  }
+  #recordCard .record-actions #resetRecord{padding:8px 10px}
+}
+
 </style>
 </head>
 <body>
@@ -277,7 +386,7 @@ html[data-theme="light"] .date-input::-webkit-calendar-picker-indicator{filter:i
       <input type="date" id="recDate" class="date-input">
     </div>
 
-    <div class="form-section">
+    <div class="form-section record-stage">
       <div class="section-label">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></span>
         Before Entry
@@ -285,7 +394,7 @@ html[data-theme="light"] .date-input::-webkit-calendar-picker-indicator{filter:i
       <div class="check-group" id="beforeGroup"></div>
     </div>
 
-    <div class="form-section">
+    <div class="form-section record-stage">
       <div class="section-label">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2l9 5-9 5-9-5z"/><path d="M21 12v6M3 12v6M12 22v-4"/></svg></span>
         After Entry
@@ -322,7 +431,7 @@ html[data-theme="light"] .date-input::-webkit-calendar-picker-indicator{filter:i
       </div>
     </div>
 
-    <div class="btn-row">
+    <div class="btn-row record-actions">
       <button class="btn" id="saveRecord">Save Record</button>
       <button class="btn btn-secondary" id="resetRecord">Reset</button>
     </div>
@@ -381,6 +490,7 @@ html[data-theme="light"] .date-input::-webkit-calendar-picker-indicator{filter:i
       <button class="settings-btn" onclick="exportCSV();closeSettings()" style="background:transparent;border:1px solid var(--green);color:var(--green);padding:10px 8px;font-size:0.78rem;font-weight:600;letter-spacing:0.05em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all 0.2s;box-shadow:0 0 0 1px rgba(39,174,96,0.15)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> CSV</button>
       <button class="settings-btn" onclick="exportPDF();closeSettings()" style="background:transparent;border:1px solid var(--border);color:var(--text-dim);padding:10px 8px;font-size:0.78rem;font-weight:600;letter-spacing:0.05em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all 0.2s"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8"/></svg> PDF</button>
     </div>
+    <p style="font-size:0.72rem;color:var(--text-dim);margin:8px 0 0">JSON backs up records and screenshots, not settings. Restoring JSON replaces all records. CSV is for spreadsheets and does not include screenshots.</p>
     <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border-dim)">
       <div class="settings-label" style="font-size:0.78rem;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:8px">PLAYBOOK CMS — 01-05 (no code)</div>
       <div id="cmsEditor" style="display:flex;flex-direction:column;gap:10px;max-height:280px;overflow-y:auto"></div>
@@ -582,43 +692,50 @@ html[data-theme="light"] .date-input::-webkit-calendar-picker-indicator{filter:i
       }
       curStreak=cur2;
     }
-    var html='<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px">';
-    html+='<div class="kpi-card" style="background:var(--bg4);border:1px solid var(--border-dim);border-radius:8px;padding:12px;text-align:center"><div style="font-size:0.7rem;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase">Avg Compliance</div><div style="font-family:\'DM Mono\',monospace;font-size:18px;color:var(--gold);margin-top:4px">'+avgH+'%</div></div>';
-    html+='<div class="kpi-card" style="background:var(--bg4);border:1px solid var(--border-dim);border-radius:8px;padding:12px;text-align:center"><div style="font-size:0.7rem;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase">Records</div><div style="font-family:\'DM Mono\',monospace;font-size:18px;color:var(--gold);margin-top:4px">'+recsAll.length+'</div></div>';
-    html+='<div class="kpi-card" style="background:var(--bg4);border:1px solid var(--border-dim);border-radius:8px;padding:12px;text-align:center"><div style="font-size:0.7rem;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase">Best Streak</div><div style="font-family:\'DM Mono\',monospace;font-size:18px;color:var(--gold);margin-top:4px">'+bestStreak+'d</div><div style="font-size:0.7rem;color:var(--text-muted)">cur '+curStreak+'d</div></div>';
-    html+='<div class="kpi-card" style="background:var(--bg4);border:1px solid var(--border-dim);border-radius:8px;padding:12px;text-align:center"><div style="font-size:0.7rem;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase">Last P&L</div><div style="font-family:\'DM Mono\',monospace;font-size:18px;color:'+(lastPnl==null?'var(--text-dim)':(lastPnl>=0?'var(--green)':'var(--red)'))+';margin-top:4px">'+(lastPnl==null?'—':(lastPnl>=0?'+':'')+Number(lastPnl).toFixed(2))+'</div></div>';
-    html+='</div>';
+    var pnlClass = lastPnl == null ? '' : (lastPnl >= 0 ? ' pb-gain' : ' pb-loss');
+    var pnlText = lastPnl == null ? '—' : (lastPnl >= 0 ? '+' : '') + '$' + Math.abs(lastPnl).toFixed(2);
+    if (lastPnl != null && lastPnl < 0) pnlText = '−' + pnlText;
+    var html = '<div class="pb-strip" aria-label="Session statistics">';
+    function kpi(label, value, cls, detail){
+      return '<div class="pb-kpi"><div class="pb-kpi-label">'+label+'</div><div class="pb-kpi-value'+(cls||'')+'">'+value+'</div>'+(detail?'<div class="pb-kpi-sub">'+detail+'</div>':'')+'</div>';
+    }
+    html += kpi('Adherence', recsAll.length ? avgH+'%' : 'No sessions', recsAll.length?'':' pb-empty');
+    html += kpi('Sessions', recsAll.length);
+    html += kpi('Best streak', recsAll.length ? bestStreak+'d' : '—', '', recsAll.length?'Current '+curStreak+'d':'');
+    html += kpi('Last P&L', pnlText, pnlClass);
+    html += '</div>';
     // edge chart in playbook
     html+='<div id="playbookEdgeWrap" class="edge-wrap" style="margin-bottom:18px;padding:14px;background:var(--bg4);border:1px solid var(--border-dim);border-radius:8px;display:none"><div style="font-size:0.78rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px">Edge — Compliance vs P&L (30 days)</div><div style="height:120px;position:relative"><canvas id="playbookEdgeChart" height="120" style="width:100%;height:120px;display:block"></canvas></div><div style="font-size:0.7rem;color:var(--text-muted);margin-top:6px;display:flex;gap:12px"><span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:2px;background:var(--gold);display:inline-block"></span> Compliance %</span><span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:2px;background:var(--green);display:inline-block"></span> P&L $</span></div></div>';
     // 01
-    html+='<div class="pblock"><div class="pblock-head"><span class="pblock-num">01</span><span class="pblock-label">'+escapeHtml(playbookData["01"].title)+'</span></div><div class="pblock-sub">';
-    playbookData["01"].items.forEach(function(txt){ html+='<div class="pblock-item"><span class="bullet"></span><span class="content">'+escapeHtml(txt)+'</span></div>'; });
-    html+='</div></div>';
+    html+='<div class="pblock"><div class="pblock-head"><span class="pblock-num">01</span><span class="pblock-label">'+escapeHtml(playbookData["01"].title)+'</span></div><div class="pblock-sub"><div class="pb-entry"><ul class="pb-entry-list">';
+    playbookData["01"].items.forEach(function(txt){ html+='<li class="pblock-item pb-entry-row"><span class="content">'+escapeHtml(txt)+'</span></li>'; });
+    html+='</ul></div></div></div>';
     // 02
-    html+='<div class="pblock"><div class="pblock-rule"><span class="pblock-num">02</span><span class="pblock-label">'+escapeHtml(playbookData["02"].title)+'</span></div><div class="pblock-sub">';
+    html+='<div class="pblock"><div class="pblock-rule"><span class="pblock-num">02</span><span class="pblock-label">'+escapeHtml(playbookData["02"].title)+'</span></div><div class="pblock-sub"><div class="pb-entry"><ul class="pb-entry-list">';
     playbookData["02"].items.forEach(function(txt){
       var parts=txt.split('|');
-      html+='<div class="pblock-item"><span class="bullet"></span><span class="content">';
+      html+='<li class="pblock-item pb-entry-row"><span class="content">';
       if(parts.length===1){ html+=escapeHtml(parts[0]); }
       else { html+='<strong>'+escapeHtml(parts[0])+'</strong><br>'; for(var i=1;i<parts.length;i++) html+=escapeHtml(parts[i])+(i<parts.length-1?'<br>':''); }
-      html+='</span></div>';
+      html+='</span></li>';
     });
-    html+='</div></div>';
+    html+='</ul></div></div></div>';
     // 03
     html+='<div class="pblock"><div class="pblock-head"><span class="pblock-num">03</span><span class="pblock-label">'+escapeHtml(playbookData["03"].title)+'</span></div><div class="pblock-sub">';
-    html+='<div class="pblock-item subhead"><span class="arrow">▸</span> <strong>Before entry:</strong></div>';
-    playbookData["03"].before.forEach(function(txt){ html+='<div class="pblock-item"><span class="bullet"></span><span class="content">'+escapeHtml(txt)+'</span></div>'; });
-    html+='<div class="pblock-item subhead" style="margin-top:8px;"><span class="arrow">▸</span> <strong>After entry:</strong></div>';
-    playbookData["03"].after.forEach(function(txt){ html+='<div class="pblock-item"><span class="bullet"></span><span class="content">'+escapeHtml(txt)+'</span></div>'; });
-    html+='</div></div>';
+    html+='<div class="pb-entry"><h3 class="pb-entry-title">Before Entry</h3><ul class="pb-entry-list">';
+    playbookData["03"].before.forEach(function(txt){ html+='<li class="pblock-item pb-entry-row"><span class="content">'+escapeHtml(txt)+'</span></li>'; });
+    html+='</ul></div>';
+    html+='<div class="pb-entry"><h3 class="pb-entry-title">After Entry</h3><ul class="pb-entry-list">';
+    playbookData["03"].after.forEach(function(txt){ html+='<li class="pblock-item pb-entry-row"><span class="content">'+escapeHtml(txt)+'</span></li>'; });
+    html+='</ul></div></div></div>';
     // 04
-    html+='<div class="pblock"><div class="pblock-head"><span class="pblock-num">04</span><span class="pblock-label">'+escapeHtml(playbookData["04"].title)+'</span></div><div class="pblock-sub">';
-    playbookData["04"].items.forEach(function(txt){ html+='<div class="pblock-item"><span class="bullet"></span><span class="content">'+escapeHtml(txt)+'</span></div>'; });
-    html+='</div></div>';
+    html+='<div class="pblock"><div class="pblock-head"><span class="pblock-num">04</span><span class="pblock-label">'+escapeHtml(playbookData["04"].title)+'</span></div><div class="pblock-sub"><div class="pb-entry"><ul class="pb-entry-list">';
+    playbookData["04"].items.forEach(function(txt){ html+='<li class="pblock-item pb-entry-row"><span class="content">'+escapeHtml(txt)+'</span></li>'; });
+    html+='</ul></div></div></div>';
     // 05
-    html+='<div class="pblock"><div class="pblock-head"><span class="pblock-num">05</span><span class="pblock-label">'+escapeHtml(playbookData["05"].title)+'</span></div><div class="pblock-sub">';
-    playbookData["05"].items.forEach(function(txt){ html+='<div class="pblock-item"><span class="bullet"></span><span class="content">'+escapeHtml(txt)+'</span></div>'; });
-    html+='</div></div>';
+    html+='<div class="pblock"><div class="pblock-head"><span class="pblock-num">05</span><span class="pblock-label">'+escapeHtml(playbookData["05"].title)+'</span></div><div class="pblock-sub"><div class="pb-entry"><ul class="pb-entry-list">';
+    playbookData["05"].items.forEach(function(txt){ html+='<li class="pblock-item pb-entry-row"><span class="content">'+escapeHtml(txt)+'</span></li>'; });
+    html+='</ul></div></div></div>';
     html+='<div class="pblock-note">Keep this next to your screen. Read it before you click anything.</div>';
     c.innerHTML=html;
     // draw playbook edge chart
@@ -1101,24 +1218,34 @@ html[data-theme="light"] .date-input::-webkit-calendar-picker-indicator{filter:i
     var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='xau_playbook_'+new Date().toISOString().slice(0,10)+'.json'; a.click(); URL.revokeObjectURL(a.href);
     showToast('JSON exported');
   };
+  function csvRecordHeaders(records){
+    var seen = new Set(beforeItems.map(function(_, i){ return 'before_'+i; })
+      .concat(afterItems.map(function(_, i){ return 'after_'+i; })));
+    records.forEach(function(r){
+      Object.keys(r.checklist).forEach(function(k){ if(/^(before|after)_\d+$/.test(k)) seen.add(k); });
+    });
+    return Array.from(seen).sort(function(a,b){
+      var ga=a.split('_'), gb=b.split('_');
+      return (ga[0]===gb[0] ? +ga[1]-+gb[1] : ga[0]==='before' ? -1 : 1);
+    });
+  }
+
   window.exportCSV = function(){
     var records = JSON.parse(localStorage.getItem('xau_playbook_records') || '[]');
     if(!records.length) return showToast('No records to export', 'error');
-    var header=['date'];
-    beforeItems.forEach(function(_,i){ header.push('before_'+i); });
-    afterItems.forEach(function(_,i){ header.push('after_'+i); });
-    header.push('pnl','notes','savedAt');
-    var rows=[header.join(',')];
+    var checks=csvRecordHeaders(records);
+    var rows=[['date'].concat(checks, ['pnl','notes','savedAt']).join(',')];
     records.forEach(function(r){
       var vals=[r.date];
-      beforeItems.forEach(function(_,i){ vals.push(r.checklist['before_'+i]?'1':'0'); });
-      afterItems.forEach(function(_,i){ vals.push(r.checklist['after_'+i]?'1':'0'); });
+      checks.forEach(function(k){
+        vals.push(Object.prototype.hasOwnProperty.call(r.checklist,k) ? (r.checklist[k] ? '1' : '0') : '');
+      });
       vals.push(r.pnl!=null?r.pnl:'');
       vals.push('"' + (r.notes||'').replace(/"/g,'""') + '"');
       vals.push(r.savedAt||'');
       rows.push(vals.join(','));
     });
-    var blob=new Blob([rows.join('\n')],{type:'text/csv'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='xau_playbook_'+new Date().toISOString().slice(0,10)+'.csv'; a.click(); URL.revokeObjectURL(a.href);
+    var blob=new Blob([rows.join('\r\n')],{type:'text/csv'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='xau_playbook_'+new Date().toISOString().slice(0,10)+'.csv'; a.click(); URL.revokeObjectURL(a.href);
     showToast('CSV exported');
   };
   window.exportPDF = function(){
@@ -1135,96 +1262,180 @@ html[data-theme="light"] .date-input::-webkit-calendar-picker-indicator{filter:i
     w.document.close();
     showToast('PDF opened — print to save');
   };
-  function parseCSV(text){
-    text=text.replace(/^\ufeff/,'');
-    var rows=[], row=[], cur='', inQ=false;
-    for(var i=0;i<text.length;i++){
-      var ch=text[i];
-      if(inQ){
-        if(ch==='"'){ if(text[i+1]==='"'){ cur+='"'; i++; } else inQ=false; }
-        else cur+=ch;
-      } else {
-        if(ch==='"') inQ=true;
-        else if(ch===','){ row.push(cur); cur=''; }
-        else if(ch==='\n' || ch==='\r'){
-          if(ch==='\r' && text[i+1]==='\n') i++;
-          row.push(cur); cur='';
-          if(row.length>1 || row[0]!=='') rows.push(row);
-          row=[];
-        } else cur+=ch;
-      }
+  function parseRecordCSV(source){
+    source=source.replace(/^\uFEFF/,'');
+    var rows=[], row=[], value='', quoted=false, closed=false;
+    function finishField(){ row.push(value); value=''; closed=false; }
+    function finishRow(){
+      finishField();
+      if(row.length!==1 || row[0].trim()) rows.push(row);
+      row=[];
     }
-    if(cur!=='' || row.length){ row.push(cur); if(row.length>1 || row[0]!=='') rows.push(row); }
+    for(var i=0;i<source.length;i++){
+      var c=source[i];
+      if(quoted){
+        if(c==='"'){
+          if(source[i+1]==='"'){ value+='"'; i++; }
+          else { quoted=false; closed=true; }
+        }else value+=c;
+      }else if(c===','){
+        finishField();
+      }else if(c==='\r'||c==='\n'){
+        if(c==='\r'&&source[i+1]==='\n') i++;
+        finishRow();
+      }else if(c==='"'&&!value&&!closed){
+        quoted=true;
+      }else if(c==='"'||closed){
+        throw new Error('Unexpected character in CSV row '+(rows.length+1));
+      }else value+=c;
+    }
+    if(quoted) throw new Error('Unclosed quote in CSV row '+(rows.length+1));
+    if(row.length||value||closed) finishRow();
     return rows;
   }
-  function mergeRecords(incoming){
-    var existing=JSON.parse(localStorage.getItem('xau_playbook_records')||'[]');
-    var added=0, updated=0;
-    incoming.forEach(function(nr, n){
-      nr.date=String(nr.date||'').trim();
-      if(!nr.date) return;
-      if(!nr.checklist || typeof nr.checklist!=='object') nr.checklist={};
-      if(!nr.savedAt) nr.savedAt=new Date().toISOString();
-      var idx=-1; for(var k=0;k<existing.length;k++) if(existing[k].date===nr.date){ idx=k; break; }
-      if(idx!==-1){
-        if(!nr.id) nr.id=existing[idx].id||Date.now().toString();
-        if(!nr.image && existing[idx].image) nr.image=existing[idx].image;
-        existing[idx]=nr; updated++;
-      } else {
-        if(!nr.id) nr.id=Date.now().toString()+'_'+n;
-        existing.push(nr); added++;
-      }
-    });
-    if(added+updated===0) throw new Error('no valid records');
-    existing.sort(function(a,b){ return b.date.localeCompare(a.date)||(b.savedAt||'').localeCompare(a.savedAt||''); });
-    localStorage.setItem('xau_playbook_records', JSON.stringify(existing));
-    return {added:added, updated:updated};
+
+  function validRecordDate(value){
+    if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    var d=new Date(value+'T00:00:00Z');
+    return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===value;
   }
+
+  function validSavedAt(value){
+    return typeof value==='string'&&/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2}))?$/.test(value)
+      && validRecordDate(value.slice(0,10)) && Number.isFinite(Date.parse(value));
+  }
+
+  function recordsFromCSV(source){
+    var rows=parseRecordCSV(source);
+    if(rows.length<2) throw new Error('No CSV records found');
+    var headers=rows.shift().map(function(h){ return h.trim().toLowerCase(); });
+    if(new Set(headers).size!==headers.length || !headers.includes('date') ||
+      headers.some(function(h){ return !/^(date|notes|pnl|savedat|(?:before|after)_\d+)$/.test(h); })){
+      throw new Error('Unrecognized Playbook CSV header');
+    }
+    // Earlier versions always printed the default labels, even with a customized checklist.
+    // When the width proves it is one of those exports, only recover it if the current checklist fits.
+    var defaultChecks=['before_0','before_1','before_2','before_3','after_0','after_1','after_2','after_3','after_4'];
+    var oldPrefix=['date'].concat(defaultChecks).join(',');
+    var tail=headers.slice(10).join(',');
+    if(headers.slice(0,10).join(',')===oldPrefix && (tail==='pnl,notes,savedat'||tail==='notes,savedat') &&
+      rows.every(function(row){ return row.length===rows[0].length; }) && rows[0].length!==headers.length){
+      var currentChecks=csvRecordHeaders([]);
+      var compatible=['date'].concat(currentChecks,headers.slice(10));
+      if(compatible.length===rows[0].length) headers=compatible;
+    }
+    var seenDates=new Set();
+    return rows.map(function(row,i){
+      function invalid(detail){ throw new Error('CSV row '+(i+2)+': '+detail); }
+      if(row.length!==headers.length) invalid('column count does not match the header');
+      var date=row[headers.indexOf('date')].trim();
+      if(!validRecordDate(date)) invalid('invalid date');
+      if(seenDates.has(date)) invalid('duplicate date; use JSON for a full backup');
+      seenDates.add(date);
+      var result={date:date,checklist:{}};
+      headers.forEach(function(h,j){
+        var raw=row[j], value=raw.trim();
+        if(/^(before|after)_\d+$/.test(h)&&value!==''){
+          if(value!=='0' && value!=='1') invalid('checklist values must be 0 or 1');
+          result.checklist[h]=value==='1';
+        }else if(h==='pnl'){
+          if(value!=='' && (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(value)||!Number.isFinite(Number(value)))) invalid('invalid P&L');
+          result.pnl=value==='' ? null : Number(value);
+        }else if(h==='notes'){
+          result.notes=raw;
+        }else if(h==='savedat'&&value!==''){
+          if(!validSavedAt(value)) invalid('invalid saved timestamp');
+          result.savedAt=value;
+        }
+      });
+      return result;
+    });
+  }
+
+  function recordsFromJSON(source){
+    var data=JSON.parse(source.replace(/^\uFEFF/,''));
+    if(!Array.isArray(data)||!data.length) throw new Error('Expected a nonempty Playbook JSON backup');
+    var ids=new Set();
+    return data.map(function(r,i){
+      function invalid(){ throw new Error('Invalid JSON record '+(i+1)); }
+      if(!r||typeof r!=='object'||!validRecordDate(r.date)||!r.checklist||
+         typeof r.checklist!=='object'||Array.isArray(r.checklist)||
+         (r.notes!=null&&typeof r.notes!=='string')||
+         (r.pnl!=null&&(typeof r.pnl!=='number'||!Number.isFinite(r.pnl)))||
+         (r.savedAt&&!validSavedAt(r.savedAt))||
+         (r.image!=null&&r.image!==''&&(typeof r.image!=='string'||!/^data:image\/[a-z0-9.+-]+;base64,[a-z0-9+/=]+$/i.test(r.image)))) invalid();
+      var checklist={};
+      Object.keys(r.checklist).forEach(function(k){
+        if(!/^(before|after)_\d+$/.test(k)||typeof r.checklist[k]!=='boolean') invalid();
+        checklist[k]=r.checklist[k];
+      });
+      var id=r.id==null||r.id==='' ? 'restored-'+r.date+'-'+i : String(r.id);
+      if(!/^[a-z0-9_.:-]+$/i.test(id)||ids.has(id)) invalid();
+      ids.add(id);
+      var record={id:id,date:r.date,checklist:checklist,notes:r.notes||'',pnl:r.pnl==null?null:r.pnl,
+        savedAt:r.savedAt||r.date};
+      if(r.image) record.image=r.image;
+      return record;
+    });
+  }
+
   document.getElementById('importData').addEventListener('change', function(e){
     var f=e.target.files[0]; if(!f) return;
-    if(f.name.endsWith('.json')){
-      var r=new FileReader(); r.onload=function(ev){
-        try{
-          var data=JSON.parse(ev.target.result);
-          if(!Array.isArray(data)) throw new Error('invalid');
-          var res;
-          try{ res=mergeRecords(data); }
-          catch(err){ if(err && err.name==='QuotaExceededError'){ showToast('Storage is full. Import needs more space.', 'error'); return; } throw err; }
-          renderHistory(currentFilter);
-          showToast(res.added+' added, '+res.updated+' updated');
-        }catch(err){ showToast('Invalid JSON', 'error'); }
-      }; r.readAsText(f);
-    } else {
-      var r=new FileReader(); r.onload=function(ev){
-        try{
-          var rows=parseCSV(ev.target.result);
-          if(rows.length<2) throw new Error('empty');
-          var head=rows[0].map(function(h){ return String(h||'').trim().toLowerCase(); });
-          var colDate=head.indexOf('date'); if(colDate===-1) colDate=0;
-          var colPnl=head.indexOf('pnl'), colNotes=head.indexOf('notes'), colSaved=head.indexOf('savedat');
-          var recs=[];
-          for(var i=1;i<rows.length;i++){
-            var cols=rows[i];
-            if(!cols || !cols.length) continue;
-            var date=(cols[colDate]||'').trim();
-            if(!date) continue;
-            var checklist={};
-            beforeItems.forEach(function(_,j){ var ci=head.indexOf('before_'+j); checklist['before_'+j]= ci!==-1 ? ((cols[ci]||'').trim()==='1') : ((cols[1+j]||'').trim()==='1'); });
-            afterItems.forEach(function(_,j){ var ci=head.indexOf('after_'+j); checklist['after_'+j]= ci!==-1 ? ((cols[ci]||'').trim()==='1') : ((cols[1+beforeItems.length+j]||'').trim()==='1'); });
-            var pnlVal=null;
-            if(colPnl!==-1 && cols[colPnl] && cols[colPnl].trim()!==''){ var p=parseFloat(cols[colPnl].trim()); if(!isNaN(p)) pnlVal=p; }
-            var notes= colNotes!==-1 ? (cols[colNotes]||'') : '';
-            var savedAt= (colSaved!==-1 && cols[colSaved] && cols[colSaved].trim()) ? cols[colSaved].trim() : new Date().toISOString();
-            recs.push({id:Date.now().toString()+'_'+i, date:date, checklist:checklist, notes:notes, pnl:pnlVal, savedAt:savedAt});
-          }
-          var res;
-          try{ res=mergeRecords(recs); }
-          catch(err){ if(err && err.name==='QuotaExceededError'){ showToast('Storage is full. Import needs more space.', 'error'); return; } throw err; }
-          renderHistory(currentFilter);
-          showToast(res.added+' added, '+res.updated+' updated');
-        }catch(err){ showToast('CSV import failed: '+(err.message||err), 'error'); }
-      }; r.readAsText(f);
+    var json=/\.json$/i.test(f.name);
+    if(!json&&!/\.csv$/i.test(f.name)){
+      e.target.value='';
+      return showToast('Choose a Playbook JSON or CSV file', 'error');
     }
+    var reader=new FileReader();
+    reader.onerror=function(){ showToast('Could not read the import file', 'error'); };
+    reader.onload=function(ev){
+      var imported, result;
+      try{
+        imported=json ? recordsFromJSON(ev.target.result) : recordsFromCSV(ev.target.result);
+        var existing=JSON.parse(localStorage.getItem('xau_playbook_records')||'[]');
+        if(!Array.isArray(existing)) throw new Error('Existing records could not be read');
+        if(json){
+          if(existing.length&&!window.confirm('Restore '+imported.length+' records from JSON? This replaces all '+existing.length+' saved records on this device. Export a JSON backup first if you want to keep them.')) return;
+          result=imported;
+        }else{
+          var byDate=new Map();
+          existing.forEach(function(r,i){
+            if(!byDate.has(r.date)) byDate.set(r.date,[]);
+            byDate.get(r.date).push(i);
+          });
+          var matches=0;
+          imported.forEach(function(r){
+            var same=byDate.get(r.date)||[];
+            if(same.length>1) throw new Error('Multiple saved records on '+r.date+'; no CSV changes made');
+            if(same.length===1) matches++;
+          });
+          if(matches&&!window.confirm('Import '+imported.length+' CSV records? '+matches+' matching date(s) will be updated. Existing screenshots will be kept.')) return;
+          result=existing.slice();
+          var usedIds=new Set(existing.map(function(r){ return r.id; }));
+          imported.forEach(function(r,i){
+            var same=byDate.get(r.date)||[];
+            if(same.length){
+              var current=result[same[0]];
+              result[same[0]]=Object.assign({},current,r,{checklist:Object.assign({},current.checklist,r.checklist)});
+            }else{
+              var id='csv-'+Date.now()+'-'+i;
+              while(usedIds.has(id)) id+='-1';
+              usedIds.add(id);
+              result.push(Object.assign({id:id, notes:'', pnl:null, savedAt:new Date().toISOString()},r));
+            }
+          });
+        }
+        result.sort(function(a,b){ return b.date.localeCompare(a.date)||String(b.savedAt||'').localeCompare(String(a.savedAt||'')); });
+        localStorage.setItem('xau_playbook_records',JSON.stringify(result));
+      }catch(err){
+        if(err && err.name==='QuotaExceededError'){ showToast('Storage is full. Export JSON, then delete old records or screenshots.', 'error'); }
+        else showToast((json?'JSON restore failed: ':'CSV import failed: ')+(err.message||err),'error');
+        return;
+      }
+      renderHistory(currentFilter);
+      showToast(imported.length+(json?' records restored from JSON':' records imported from CSV'));
+    };
+    reader.readAsText(f);
     e.target.value='';
   });
 
