@@ -855,13 +855,13 @@ html[data-theme="light"] .pb-kpi-value.pb-loss{color:#a63227}
     beforeItems.forEach(function(item){
       var row = document.createElement('label');
       row.className = 'check-row';
-      row.innerHTML = '<input type="checkbox"><span class="check-label">' + item + '</span>';
+      row.innerHTML = '<input type="checkbox"><span class="check-label">' + escapeHtml(item) + '</span>';
       beforeGroup.appendChild(row);
     });
     afterItems.forEach(function(item){
       var row = document.createElement('label');
       row.className = 'check-row';
-      row.innerHTML = '<input type="checkbox"><span class="check-label">' + item + '</span>';
+      row.innerHTML = '<input type="checkbox"><span class="check-label">' + escapeHtml(item) + '</span>';
       afterGroup.appendChild(row);
     });
   }
@@ -1433,7 +1433,7 @@ html[data-theme="light"] .pb-kpi-value.pb-loss{color:#a63227}
         return;
       }
       renderHistory(currentFilter);
-      showToast(imported.length+(json?' records restored from JSON':' records imported from CSV'));
+      showToast(imported.length+(imported.length===1?' record':' records')+(json?' restored from JSON':' imported from CSV'));
     };
     reader.readAsText(f);
     e.target.value='';

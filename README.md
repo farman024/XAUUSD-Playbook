@@ -83,7 +83,7 @@ No `npm`, no env, no keys.
 3. `View` a past day → see checks, P&L, image. `Edit` → loads back into `Daily Record` → `Update Record`.
 
 ### Backup
-`Settings → Data` → `Export JSON` / `Export CSV` / `Export PDF` — `IMPORT` restores either file (upserts by `date`).
+`Settings → Data` → `Export JSON` / `Export CSV` / `Export PDF` — `IMPORT`: JSON restores replace all saved records (after confirm); CSV imports merge by date and keep existing screenshots.
 
 ---
 
